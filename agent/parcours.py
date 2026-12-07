@@ -13,8 +13,13 @@ import yaml
 from agent.tools.donnees_exemple import NOTIONS
 
 _DONNEES = yaml.safe_load(Path(__file__).with_name("parcours.yaml").read_text(encoding="utf-8"))
+# Titres vocalisés affichés et lus à l'élève (les clés sans voyelles restent les identifiants).
+_TITRES = yaml.safe_load(Path(__file__).with_name("titres_vocalises.yaml").read_text(encoding="utf-8"))
 SEUIL_PASSAGE = _DONNEES["seuil_passage"]
-PALIERS: list[dict] = [{**p, "numero": i} for i, p in enumerate(_DONNEES["paliers"], 1)]
+PALIERS: list[dict] = [
+    {**p, "numero": i, "titre": _TITRES["paliers"].get(p["id"], p["titre"])}
+    for i, p in enumerate(_DONNEES["paliers"], 1)
+]
 DERNIER = len(PALIERS)
 _NUMERO_DE = {p["id"]: p["numero"] for p in PALIERS}
 assert len(_NUMERO_DE) == DERNIER, "identifiant de palier en double"
@@ -29,6 +34,11 @@ for _p in PALIERS:
         assert _n in NOTIONS, f"notion inconnue dans parcours.yaml : {_n}"
         assert _n not in _PALIER_DE, f"notion dans deux paliers : {_n}"
         _PALIER_DE[_n] = _p["numero"]
+
+
+def titre_notion(notion: str) -> str:
+    """Titre vocalisé d'une leçon (affiché et lu à l'élève)."""
+    return _TITRES["notions"].get(notion, notion)
 
 
 def palier(numero: int) -> dict:

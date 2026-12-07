@@ -47,12 +47,17 @@ def test_parcours_bien_forme():
     assert parcours.notions_accessibles(1) == parcours.palier(1)["notions"]
 
 
-def test_seance_impossible_avant_positionnement(client, appareil_eleve, faux_tuteur):
+def test_tous_les_paliers_libres(client, appareil_eleve, faux_tuteur):
+    """Sans test ni choix : la séance commence au premier palier ; l'élève choisit librement n'importe quel palier."""
     _enfant(client, appareil_eleve)
-    faux_tuteur([])
-    r = appareil_eleve.post("/eleve/seances")
-    assert r.status_code == 409 and "test" in r.json()["detail"]
     assert appareil_eleve.get("/eleve/moi").json()["palier"] is None
+    faux_tuteur([reponse(texte("مَرْحَبًا"))])
+    assert appareil_eleve.post("/eleve/seances").status_code == 201
+    moi = appareil_eleve.get("/eleve/moi").json()
+    assert moi["palier"] == 1 and len(moi["paliers"]) == parcours.DERNIER
+    r = appareil_eleve.put("/eleve/palier", json={"palier": parcours.DERNIER})
+    assert r.status_code == 200 and appareil_eleve.get("/eleve/moi").json()["palier"] == parcours.DERNIER
+    assert appareil_eleve.put("/eleve/palier", json={"palier": parcours.DERNIER + 1}).status_code == 422
 
 
 def test_positionnement_place_au_premier_palier_rate(client, appareil_eleve):
@@ -77,7 +82,7 @@ def test_positionnement_place_au_premier_palier_rate(client, appareil_eleve):
     suivi = client.get(f"/eleves/{eleve['id']}/parcours").json()
     assert suivi["palier"] == 4
     assert [p["etat"] for p in suivi["paliers"][:5]] == ["valide", "valide", "valide", "actuel", "a_venir"]
-    assert appareil_eleve.get("/eleve/moi").json()["titre_palier"] == "الحركات والمقاطع"
+    assert appareil_eleve.get("/eleve/moi").json()["titre_palier"] == "الحَرَكَاتُ وَالمَقَاطِعُ"
 
 
 def test_positionnement_d_un_eleve_avance(client, appareil_eleve):
@@ -172,7 +177,7 @@ def test_memoire_donne_le_palier(client, appareil_eleve, faux_tuteur):
     faux = faux_tuteur([reponse(texte("مرحبًا"))])
     appareil_eleve.post("/eleve/seances")
     memoire = faux.appels[0]["messages"][-1]["content"]
-    assert f"Palier actuel dans le parcours : 13/{parcours.DERNIER} « الصرف (1AC) »" in memoire
+    assert f"Palier actuel dans le parcours : 13/{parcours.DERNIER} « الصَّرْفُ (1AC) »" in memoire
     # Les paliers précédents sont validés : on commence par la première leçon du palier 7.
     assert "Leçon suivante dans le parcours : الميزان الصرفي" in memoire
 

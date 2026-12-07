@@ -38,7 +38,7 @@ def test_seance_cp_sans_ia(client, appareil_eleve, faux_tuteur):
     r = appareil_eleve.post("/eleve/seances", json={"nombre": 3}).json()
     s = r["seance_id"]
     assert r["profil"] == "P1" and r["objectif"] == 3
-    assert "مَرْحَبًا يَا Adam" in r["reponse"] and "دَرْسٌ جَدِيدٌ: حرف الميم" in r["reponse"]
+    assert "مَرْحَبًا يَا Adam" in r["reponse"] and "دَرْسٌ جَدِيدٌ: حَرْفُ المِيمِ" in r["reponse"]
     assert "مَوْزٌ، سَمَكٌ، قَلَمٌ" in r["reponse"]          # résumé du cours (docs/cours/cp_huruf.md)
     assert r["choix"] == ["مَ", "نَ", "بَ"]                  # premier exercice : cp-01-1
 
@@ -54,7 +54,7 @@ def test_seance_cp_sans_ia(client, appareil_eleve, faux_tuteur):
     for _ in range(2):
         r = appareil_eleve.post(f"/eleve/seances/{s}/messages", json={"texte": _bonne(_exercice_en_cours(s))}).json()
     # Trois exercices faits : récapitulatif et fin de séance, bilan pour le parent.
-    assert r["terminee"] and "حرف الميم" in r["reponse"] and "3 / 3" in r["reponse"]
+    assert r["terminee"] and "حَرْفُ المِيمِ" in r["reponse"] and "3 / 3" in r["reponse"]
     assert db.ouvrir().execute("SELECT fin FROM seances WHERE id = ?", (s,)).fetchone()[0] is not None
     assert faux.appels == []
     # Le parent lit les échanges dans le journal, comme pour une séance avec l'IA.
@@ -127,7 +127,7 @@ def test_lettre_suivante_apres_une_lettre_acquise(client, appareil_eleve, faux_t
     conn.commit()
     faux_tuteur([])
     r = appareil_eleve.post("/eleve/seances").json()
-    assert "دَرْسٌ جَدِيدٌ: حرف الباء" in r["reponse"]
+    assert "دَرْسٌ جَدِيدٌ: حَرْفُ البَاءِ" in r["reponse"]
 
 
 def test_seance_cp_limitee_a_20_minutes():
@@ -171,7 +171,7 @@ def test_seance_au_college(client, appareil_eleve, faux_tuteur):
     r = appareil_eleve.post("/eleve/seances", json={"nombre": 5}).json()
     s = r["seance_id"]
     # Leçon découpée en petites étapes : la 1re, puis « فَهِمْتُ، التَّالِي » jusqu'au premier exercice.
-    assert "دَرْسٌ جَدِيدٌ: أسلوب التعجب" in r["reponse"] and "(1/5)" in r["reponse"] and "مَا أَجْمَلَ السَّمَاءَ" in r["reponse"]
+    assert "دَرْسٌ جَدِيدٌ: أُسْلُوبُ التَّعَجُّبِ" in r["reponse"] and "(1/5)" in r["reponse"] and "مَا أَجْمَلَ السَّمَاءَ" in r["reponse"]
     assert r["choix"] == ["فَهِمْتُ، التَّالِي ←"]
     for n in range(2, 6):
         r = appareil_eleve.post(f"/eleve/seances/{s}/messages", json={"texte": "فَهِمْتُ، التَّالِي ←"}).json()

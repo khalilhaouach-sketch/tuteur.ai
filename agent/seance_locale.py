@@ -142,7 +142,9 @@ def _proposer(ctx: Contexte, notion_precedente: str | None) -> tuple[str, str | 
     parties = []
     ctx.db.execute("UPDATE seances SET etape_cours = NULL WHERE id = ?", (ctx.seance_id,))
     if suivant["notion"] != notion_precedente:
-        parties.append(f"📘 دَرْسٌ جَدِيدٌ: {suivant['notion']}")
+        from agent import parcours
+
+        parties.append(f"📘 دَرْسٌ جَدِيدٌ: {parcours.titre_notion(suivant['notion'])}")
         decoupee = etapes(suivant["notion"])
         if len(decoupee) > 1:
             ctx.db.execute("UPDATE seances SET etape_cours = 0 WHERE id = ?", (ctx.seance_id,))
@@ -159,6 +161,12 @@ def _etape(decoupee: list[str], n: int) -> str:
     return f"({n + 1}/{len(decoupee)})\n{decoupee[n]}"
 
 
+def nom_affiche(db, eleve_id: int) -> str:
+    """Prénom écrit en arabe par le parent s'il existe (la voix le prononce), sinon le prénom d'inscription."""
+    prenom, arabe = db.execute("SELECT prenom, prenom_arabe FROM eleves WHERE id = ?", (eleve_id,)).fetchone()
+    return arabe or prenom
+
+
 def _contexte(db, eleve_id: int, seance_id: int) -> Contexte:
     (profil,) = db.execute("SELECT profil FROM eleves WHERE id = ?", (eleve_id,)).fetchone()
     return Contexte(db=db, eleve_id=eleve_id, seance_id=seance_id, profil=profil)
@@ -166,9 +174,8 @@ def _contexte(db, eleve_id: int, seance_id: int) -> Contexte:
 
 def ouvrir(db, eleve_id: int, seance_id: int, objectif: int) -> str:
     ctx = _contexte(db, eleve_id, seance_id)
-    (prenom,) = db.execute("SELECT prenom FROM eleves WHERE id = ?", (eleve_id,)).fetchone()
     texte, ex_id = _proposer(ctx, None)
-    message = f"مَرْحَبًا يَا {prenom}! 👋 هَيَّا نَتَعَلَّمُ.\n\n{texte}"
+    message = f"مَرْحَبًا يَا {nom_affiche(db, eleve_id)}! 👋 هَيَّا نَتَعَلَّمُ.\n\n{texte}"
     db.execute("UPDATE seances SET mode = 'local', objectif = ?, exercice_en_cours = ?, aide_donnee = 0,"
                " exercices_faits = 0 WHERE id = ?", (objectif, ex_id, seance_id))
     _ajouter(db, seance_id, OUVERTURE, message)
@@ -276,9 +283,9 @@ def _demander_a_l_ia(db, eleve_id, seance_id, texte, ex, ex_id, tuteur, memorise
         _ajouter(db, seance_id, texte, f"{reponse}\n\n{ex['enonce']}")
         return {"reponse": f"{reponse}\n\n{ex['enonce']}", "terminee": False}
     alerte = db.execute("SELECT 1 FROM alertes WHERE seance_id = ? AND extrait = ?", (seance_id, texte[:300])).fetchone()
-    (prenom,) = db.execute("SELECT prenom FROM eleves WHERE id = ?", (eleve_id,)).fetchone()
+    noms = [n for n in db.execute("SELECT prenom, prenom_arabe FROM eleves WHERE id = ?", (eleve_id,)).fetchone() if n]
     if (memoriser and not alerte and reponse not in (MESSAGE_INDISPONIBLE, MESSAGE_REFUS)
-            and normaliser(prenom) not in normaliser(reponse)):
+            and not any(normaliser(n) in normaliser(reponse) for n in noms)):
         db.execute("INSERT OR IGNORE INTO reponses_ia (exercice, question, reponse, cree_le) VALUES (?, ?, ?, ?)",
                    (ex_id, cle, reponse, maintenant_iso()))
     return {"reponse": f"{reponse}\n\n{ex['enonce']}", "terminee": False}
@@ -286,15 +293,17 @@ def _demander_a_l_ia(db, eleve_id, seance_id, texte, ex, ex_id, tuteur, memorise
 
 def recapitulatif(db, eleve_id: int, seance_id: int) -> str:
     etat = _etat(db, seance_id)
-    lecons = [r["intitule"] for r in db.execute(
+    from agent import parcours
+
+    lecons = [parcours.titre_notion(r["intitule"]) for r in db.execute(
         "SELECT n.intitule FROM tentatives t JOIN notions n ON n.id = t.notion_id WHERE t.seance_id = ?"
         " GROUP BY n.intitule ORDER BY MIN(t.id)", (seance_id,))]
     (reussis,) = db.execute(
         "SELECT COUNT(DISTINCT exercice) FROM tentatives WHERE seance_id = ? AND verdict = 'juste'", (seance_id,)
     ).fetchone()
     if not lecons:
-        return f"إِلَى اللِّقَاءِ يَا {etat['prenom']}! 👋"
-    return (f"🎉 أَحْسَنْتَ يَا {etat['prenom']}! تَمَرَّنْتَ اليَوْمَ عَلَى: {'، '.join(lecons)}.\n"
+        return f"إِلَى اللِّقَاءِ يَا {nom_affiche(db, eleve_id)}! 👋"
+    return (f"🎉 أَحْسَنْتَ يَا {nom_affiche(db, eleve_id)}! تَمَرَّنْتَ اليَوْمَ عَلَى: {'، '.join(lecons)}.\n"
             f"الإِجَابَاتُ الصَّحِيحَةُ: {reussis} / {etat['exercices_faits']}. إِلَى اللِّقَاءِ!")
 
 

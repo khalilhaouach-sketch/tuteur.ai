@@ -107,11 +107,10 @@ def commencer(debut: Debut | None = None, eleve_id: int = Depends(eleve_connecte
     ).fetchone()
     if profil not in PROFILS:
         raise HTTPException(status.HTTP_400_BAD_REQUEST, "Ce profil sera bientôt disponible.")
-    if palier is None:
-        raise HTTPException(
-            status.HTTP_409_CONFLICT,
-            "Fais d'abord le petit test pour savoir où tu en es (ou demande à ton parent de choisir ton palier).",
-        )
+    if palier is None:  # tous les paliers sont libres : sans choix, on commence au premier
+        from agent import parcours
+
+        parcours.fixer_palier(db, eleve_id, 1)
     pause = limites.pause_restante(db, eleve_id)
     if pause:
         raise HTTPException(

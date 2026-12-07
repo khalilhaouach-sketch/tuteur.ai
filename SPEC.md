@@ -261,6 +261,15 @@ Le contenu n'est plus organisé par classe : un seul parcours ordonné va des le
 - **Confirmation** : chaque résultat de test est confirmé (ou refusé) par le parent ; le parent peut aussi placer
   l'enfant lui-même sur un palier.
 - **Révision** : le tuteur peut reprendre les leçons des paliers précédents, jamais celles des paliers suivants.
+- **Paliers libres** (décembre 2026) : sur son accueil, l'enfant choisit lui-même le palier qu'il veut travailler,
+  parmi tous les paliers (`PUT /eleve/palier`) ; ce n'est pas le tuteur qui décide. Sans palier, la séance commence
+  au palier 1. Le positionnement et les tests de passage restent proposés, sans être obligatoires.
+- **Titres vocalisés** : les titres des paliers et des leçons montrés à l'élève sont vocalisés
+  (`agent/titres_vocalises.yaml`) ; les noms courts non vocalisés restent les identifiants en base.
+- **Prénom en arabe** : le parent écrit le prénom de l'enfant en lettres arabes (`PUT /eleves/{id}/prenom-arabe`) ;
+  le tuteur salue avec ce prénom (« مَرْحَبًا يَا آلَاء ») et l'enfant peut l'utiliser pour entrer.
+- **Lecture à voix haute** : les phrases sont lues une à une, avec un silence après chaque point, « ؟ », « ! »
+  ou retour à la ligne (plus long quand la vitesse est lente) ; la شَدَّة est placée avant la voyelle pour être mieux prononcée.
 - Les tests sont corrigés automatiquement avec les banques d'exercices, sans l'agent.
 
 ### Leçons en petites étapes

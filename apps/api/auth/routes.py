@@ -89,6 +89,23 @@ class Eleve(BaseModel):
     dernier_palier: int | None = None
     exercices_par_seance: int = 10  # nombre d'exercices proposé à l'enfant (réglé par le parent)
     secret_defini: bool | None = None
+    prenom_arabe: str | None = None
+    paliers: list[dict] | None = None
+
+
+_PRENOM_ARABE = re.compile(r"^[\u0621-\u064A\u064B-\u0652\u0670 ]+$")
+
+
+class PrenomArabe(BaseModel):
+    prenom_arabe: str
+
+    @field_validator("prenom_arabe")
+    @classmethod
+    def arabe(cls, v: str) -> str:
+        v = " ".join(v.split())
+        if not 1 <= len(v) <= 30 or not _PRENOM_ARABE.match(v):
+            raise ValueError("prénom en lettres arabes uniquement (voyelles permises), 30 caractères au maximum")
+        return v
 
 
 class MotSecret(BaseModel):
@@ -101,7 +118,9 @@ class EntreeEnfant(BaseModel):
 
 
 def _cle_prenom(prenom: str) -> str:
-    return " ".join(prenom.split()).casefold()
+    from agent.tools._commun import normaliser
+
+    return normaliser(" ".join(prenom.split())).casefold()
 
 
 class Reglages(BaseModel):
@@ -253,6 +272,15 @@ def supprimer_eleve(eleve_id: int, parent_id: int = Depends(parent_connecte), db
     db.execute("DELETE FROM eleves WHERE id = ?", (eleve_id,))
 
 
+@router.put("/eleves/{eleve_id}/prenom-arabe", tags=["élèves"])
+def definir_prenom_arabe(eleve_id: int, donnees: PrenomArabe, parent_id: int = Depends(parent_connecte), db=Depends(get_db)):
+    """Le prénom écrit en arabe : le tuteur l'affiche et la voix le prononce (« مَرْحَبًا يَا آلَاءُ »).
+    L'enfant peut aussi l'utiliser pour entrer."""
+    _eleve_du_parent(db, eleve_id, parent_id)
+    db.execute("UPDATE eleves SET prenom_arabe = ? WHERE id = ?", (donnees.prenom_arabe, eleve_id))
+    return {"prenom_arabe": donnees.prenom_arabe}
+
+
 @router.put("/eleves/{eleve_id}/secret", tags=["élèves"])
 def definir_secret(eleve_id: int, donnees: MotSecret, parent_id: int = Depends(parent_connecte), db=Depends(get_db)):
     """Mot secret de l'enfant : avec son prénom, il entre seul, sur n'importe quel appareil."""
@@ -316,8 +344,9 @@ def entrer_avec_secret(donnees: EntreeEnfant, requete: Request, reponse: Respons
     if any(securite.trop_d_essais(db, c, securite.MAX_ESSAIS_ENFANT) for c in cles):
         raise HTTPException(status.HTTP_429_TOO_MANY_REQUESTS, "Trop d'essais. Réessaie dans 15 minutes.")
     trouve = None
-    for e in db.execute("SELECT id, prenom, secret_hash FROM eleves WHERE secret_hash IS NOT NULL").fetchall():
-        if _cle_prenom(e["prenom"]) == _cle_prenom(donnees.prenom) and \
+    for e in db.execute("SELECT id, prenom, prenom_arabe, secret_hash FROM eleves WHERE secret_hash IS NOT NULL").fetchall():
+        noms = {_cle_prenom(n) for n in (e["prenom"], e["prenom_arabe"]) if n}
+        if _cle_prenom(donnees.prenom) in noms and \
                 securite.verifier_mot_de_passe(donnees.secret.strip(), e["secret_hash"]):
             trouve = e["id"]
             break
@@ -347,9 +376,26 @@ def eleve_actuel(eleve_id: int = Depends(eleve_connecte), db=Depends(get_db)):
     from agent import parcours
 
     ligne = dict(db.execute(
-        "SELECT id, prenom, profil, palier, exercices_par_seance FROM eleves WHERE id = ?", (eleve_id,)
+        "SELECT id, prenom, prenom_arabe, profil, palier, exercices_par_seance FROM eleves WHERE id = ?", (eleve_id,)
     ).fetchone())
     ligne["palier"] = parcours.numero_de(ligne["palier"])
     ligne["titre_palier"] = parcours.palier(ligne["palier"])["titre"] if ligne["palier"] else None
     ligne["dernier_palier"] = parcours.DERNIER
+    # Tous les paliers sont ouverts : l'élève choisit lui-même celui qu'il travaille.
+    ligne["paliers"] = [{"numero": p["numero"], "titre": p["titre"]} for p in parcours.PALIERS]
     return ligne
+
+
+class ChoixPalier(BaseModel):
+    palier: int = Field(ge=1)
+
+
+@router.put("/eleve/palier", tags=["espace élève"])
+def choisir_palier(choix: ChoixPalier, eleve_id: int = Depends(eleve_connecte), db=Depends(get_db)):
+    """L'élève choisit librement le palier qu'il veut travailler (le parent suit ce qu'il fait)."""
+    from agent import parcours
+
+    if choix.palier > parcours.DERNIER:
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "Ce palier n'existe pas.")
+    parcours.fixer_palier(db, eleve_id, choix.palier)
+    return {"palier": choix.palier, "titre_palier": parcours.palier(choix.palier)["titre"]}

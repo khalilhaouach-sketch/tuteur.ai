@@ -72,6 +72,10 @@
 
   <section id="ecran-accueil" class="carte" hidden>
     <p id="mon-palier"></p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px">
+      <label for="choix-palier-eleve">Choisis ton niveau :</label>
+      <select id="choix-palier-eleve" dir="auto" style="width:auto;max-width:100%"></select>
+    </div>
     <p id="invite-positionnement" hidden>Avant de commencer, un petit test pour savoir où tu en es.</p>
     <p class="erreur" id="erreur-accueil"></p>
     <div id="zone-nombre" hidden>
@@ -130,9 +134,9 @@ const $ = (id) => document.getElementById(id);
 const REPONSES_CP = ["نَعَمْ", "لَا", "لَمْ أَفْهَمْ"];
 let seanceId = null, profil = null, occupeEnCours = false;
 
-async function api(chemin, corps) {
+async function api(chemin, corps, methode) {
   const r = await fetch(chemin, {
-    method: corps === undefined ? "GET" : "POST",
+    method: methode || (corps === undefined ? "GET" : "POST"),
     headers: { "content-type": "application/json" },
     body: corps === undefined ? undefined : JSON.stringify(corps),
     credentials: "same-origin",
@@ -206,6 +210,7 @@ function texteAPrononcer(texte) {
     .replace(/[«»"()]/g, " ")
     .replace(/[*_#`~|>=\[\]{}<•→←✓✗]/g, " ")           // mise en forme (gras, titres, puces) : jamais lue
     .replace(/(^|\n)\s*[-–]\s+/g, "$1")                // tirets de liste en début de ligne
+    .replace(/([\u064B-\u0650\u0652])\u0651/g, "\u0651$1") // شَدَّة avant la voyelle : mieux prononcée
     .replace(/[ \t]+/g, " ").trim();
 }
 
@@ -218,24 +223,40 @@ function phrases(texte) {
     .filter((p) => /[ء-ي]/.test(p));
 }
 
+// Les phrases sont lues l'une après l'autre, avec un vrai silence entre elles
+// (après un point, un « ؟ », un « ! » ou un retour à la ligne) : la voix ne se précipite plus.
 let lectureEnCours = false;
+let numeroLecture = 0;
+function pauseApres(phrase) {
+  const lente = 1 / vitesseVoix();
+  return Math.round((/[:]$/.test(phrase) ? 400 : 750) * lente);
+}
 function parler(texte) {
   if (!("speechSynthesis" in window)) return false;
   const morceaux = phrases(texte);
   if (!morceaux.length) return false;
   speechSynthesis.cancel();
   const v = meilleureVoix();
-  morceaux.forEach((m, i) => {
-    const u = new SpeechSynthesisUtterance(m);
+  const numero = ++numeroLecture;
+  const dire = (i) => {
+    if (numero !== numeroLecture) return;                 // lecture arrêtée ou remplacée
+    if (i >= morceaux.length) { lectureEnCours = false; return; }
+    const u = new SpeechSynthesisUtterance(morceaux[i]);
     u.lang = v ? v.lang : "ar"; if (v) u.voice = v;
     u.rate = vitesseVoix();
-    if (i === morceaux.length - 1) u.onend = u.onerror = () => { lectureEnCours = false; };
+    let fini = false;
+    u.onend = u.onerror = () => {
+      if (fini) return; fini = true;
+      setTimeout(() => dire(i + 1), i + 1 < morceaux.length ? pauseApres(morceaux[i]) : 0);
+    };
     speechSynthesis.speak(u);
-  });
+  };
   lectureEnCours = true;
+  dire(0);
   return true;
 }
 function arreterLecture() {
+  numeroLecture++;
   if ("speechSynthesis" in window) speechSynthesis.cancel();
   lectureEnCours = false;
 }
@@ -326,17 +347,28 @@ async function occupe(action, zoneErreur) {
 // Accueil : position dans le parcours, et les boutons utiles à ce moment-là.
 function accueil(eleve) {
   const DERNIER_PALIER = eleve.dernier_palier;
-  $("qui").textContent = eleve.prenom; choisirProfil(eleve.profil); $("changer").hidden = false;
+  $("qui").textContent = eleve.prenom_arabe || eleve.prenom; $("qui").dir = "auto";
+  choisirProfil(eleve.profil); $("changer").hidden = false;
   $("vitesse-voix").value = String(vitesseVoix());
+  // Tous les paliers sont ouverts : l'élève choisit librement celui qu'il travaille.
   const positionne = eleve.palier !== null && eleve.palier !== undefined;
   $("mon-palier").textContent = positionne ? `Ton palier : ${eleve.palier}/${DERNIER_PALIER} · ${eleve.titre_palier}` : "";
   $("mon-palier").dir = "auto";
-  $("invite-positionnement").hidden = positionne;
-  $("test-positionnement").hidden = positionne;
-  $("commencer").hidden = !positionne;
+  const sel = $("choix-palier-eleve"); sel.innerHTML = "";
+  for (const p of eleve.paliers || []) {
+    const o = document.createElement("option"); o.value = p.numero; o.textContent = `${p.numero}. ${p.titre}`; sel.appendChild(o);
+  }
+  sel.value = String(eleve.palier || 1);
+  sel.onchange = () => occupe(async () => {
+    await api("/eleve/palier", { palier: Number(sel.value) }, "PUT");
+    accueil(await api("/eleve/moi"));
+  }, "erreur-accueil");
+  $("invite-positionnement").hidden = true;
+  $("test-positionnement").hidden = positionne;   // facultatif : pour savoir où il en est
+  $("commencer").hidden = false;
   $("test-passage").hidden = !positionne || eleve.palier >= DERNIER_PALIER;
   // Nombre d'exercices : celui réglé par le parent est proposé, l'enfant peut en choisir un autre.
-  $("zone-nombre").hidden = !positionne;
+  $("zone-nombre").hidden = false;
   const parDefaut = eleve.exercices_par_seance || 10;
   const nombres = [...new Set([5, 10, 15, 20, parDefaut])].sort((a, b) => a - b);
   nombreChoisi = parDefaut; $("nombres").innerHTML = "";

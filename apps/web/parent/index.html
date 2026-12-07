@@ -77,6 +77,15 @@
   <section id="ecran-eleve" hidden style="display:flex;flex-direction:column;gap:12px">
     <div class="ligne"><button id="retour" class="lien">← Retour</button><h2 id="nom-eleve" style="margin:0"></h2></div>
     <div id="zone-alertes"></div>
+    <div class="carte"><h2>Prénom en arabe</h2>
+      <p class="doux">Écrit en arabe (avec les voyelles si possible, par exemple « آلَاءُ »), le prénom s'affiche
+        et la voix le prononce : « مَرْحَبًا يَا آلَاءُ ». L'enfant peut aussi entrer avec ce prénom.</p>
+      <div class="ligne">
+        <input id="prenom-arabe" dir="rtl" placeholder="الاسم بالعربية" style="margin:0">
+        <button id="enregistrer-prenom-arabe" class="secondaire">Enregistrer</button>
+      </div>
+      <p class="doux" id="prenom-arabe-ok"></p><p class="erreur" id="erreur-prenom-arabe"></p>
+    </div>
     <div class="carte"><h2>Mot secret de l'enfant</h2>
       <p class="doux">Avec son prénom et ce mot secret, l'enfant entre seul sur le tuteur, sur n'importe quel appareil,
         même quand vous n'êtes pas là. Au moins 4 caractères, facile à retenir pour lui (vous pouvez le changer à tout moment).</p>
@@ -190,6 +199,7 @@ async function detail(e) {
   eleveCourant = e; $("nom-eleve").textContent = `${e.prenom} · ${PROFILS[e.profil]}`; $("code").textContent = "";
   $("etat-secret").textContent = e.secret_defini ? "✅ Mot secret défini." : "Pas encore de mot secret : l'enfant ne peut pas entrer seul.";
   $("nouveau-secret").value = ""; $("erreur-secret").textContent = "";
+  $("prenom-arabe").value = e.prenom_arabe || ""; $("prenom-arabe-ok").textContent = ""; $("erreur-prenom-arabe").textContent = "";
   $("nombre-exercices").value = e.exercices_par_seance || 10; $("nombre-ok").textContent = ""; $("deconnexion-ok").textContent = "";
   const [alertes, prog, bilans, seances, parcours] = await Promise.all([
     api(`/eleves/${e.id}/alertes`), api(`/eleves/${e.id}/progression`),
@@ -254,6 +264,13 @@ async function detail(e) {
   afficher("ecran-eleve");
 }
 $("retour").onclick = tableau;
+$("enregistrer-prenom-arabe").onclick = async () => {
+  $("erreur-prenom-arabe").textContent = "";
+  try {
+    const r = await api(`/eleves/${eleveCourant.id}/prenom-arabe`, { prenom_arabe: $("prenom-arabe").value }, "PUT");
+    eleveCourant.prenom_arabe = r.prenom_arabe; $("prenom-arabe-ok").textContent = "✅ Enregistré.";
+  } catch (e) { $("erreur-prenom-arabe").textContent = e.message; }
+};
 $("enregistrer-secret").onclick = async () => {
   $("erreur-secret").textContent = "";
   try {
