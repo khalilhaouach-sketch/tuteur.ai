@@ -1,6 +1,7 @@
 """Évalue la réponse de l'élève, classe l'erreur et enregistre la tentative."""
 
-from agent.tools._commun import a_des_voyelles, comparer, exercice, normaliser, notion_id, schema
+from agent.tools._commun import (a_des_voyelles, comparer, comparer_anglais, exercice, normaliser,
+                                 normaliser_anglais, notion_id, schema)
 from agent.db_utils import maintenant_iso
 
 DEFINITION = {
@@ -26,6 +27,15 @@ DEFINITION = {
 
 def evaluer(ex: dict, reponse: str) -> tuple[str, str | None]:
     """Verdict (« juste », « faux » ou « a_vocaliser ») et type d'erreur d'une réponse à un exercice."""
+    if ex.get("langue") == "en":
+        tolerance = ex.get("tolerance", 1.0)  # exercices dits au micro : petites erreurs de reconnaissance admises
+        contractions = not ex.get("contractions_exactes", False)
+        if any(comparer_anglais(reponse, r, tolerance, contractions) for r in ex["reponses"]):
+            return "juste", None
+        r = normaliser_anglais(reponse, contractions)
+        return "faux", next((t for cle, t in ex.get("erreurs", {}).items()
+                             if normaliser_anglais(cle, contractions) == r),
+                            "erreur non répertoriée")
     tolerer = ex.get("tolerer_hamza", True)
     obligatoires = ex.get("voyelles_obligatoires", False)
     resultats = [comparer(reponse, r, obligatoires, tolerer) for r in ex["reponses"]]

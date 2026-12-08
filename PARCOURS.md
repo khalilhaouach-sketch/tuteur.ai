@@ -122,3 +122,11 @@ Leçons : الإعلال، الإبدال، التصغير، النسبة، جم
 3AC semestre 2 : التعجب، المدح والذم، الإغراء والتحذير، الاختصاص، الاستفهام، الشرط، النداء، القسم
 
 Leçons : أسلوب التعجب، أسلوب المدح والذم، أسلوب الإغراء والتحذير، أسلوب الاختصاص، أسلوب الاستفهام، أسلوب الشرط، الاستغاثة والندبة، أسلوب القسم.
+
+# Parcours d'anglais (structure du Centre américain : Kids, Juniors, Adults)
+
+## Palier 1 : Beginning 1 — Hello! (the verb to be)
+
+Adults, Beginning 1 (A1) : saluer, se présenter, épeler, pays et nationalités, nombres, métiers, famille ; verbe to be, a/an, adjectifs possessifs.
+
+Leçons : Beginning 1 · Unit 1: Hello! ; Beginning 1 · Unit 2: Where are you from? ; Beginning 1 · Unit 3: Numbers and age ; Beginning 1 · Unit 4: Are you a student? ; Beginning 1 · Unit 5: Jobs ; Beginning 1 · Unit 6: My family.

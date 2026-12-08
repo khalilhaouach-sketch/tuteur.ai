@@ -23,6 +23,7 @@ class Contexte:
     eleve_id: int
     seance_id: int | None
     profil: str
+    matiere: str = "arabe"
 
 
 MODULES = [

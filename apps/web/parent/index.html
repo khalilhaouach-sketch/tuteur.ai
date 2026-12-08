@@ -181,7 +181,7 @@ async function tableau() {
   if (!eleves.length) liste.append(el("p", { class: "doux" }, "Ajoutez votre premier enfant ci-dessous."));
   for (const e of eleves) {
     const carte = el("div", { class: "carte ligne" },
-      el("div", {}, el("strong", {}, e.prenom), " ", el("span", { class: "doux" }, `· ${e.palier ? "palier " + e.palier : "à positionner"} · dernière séance : ${date(e.derniere_seance)}`)));
+      el("div", {}, el("strong", {}, e.prenom), " ", el("span", { class: "doux" }, `· ${e.palier ? "palier " + e.palier : "à positionner"}${e.palier_anglais ? " · anglais : palier " + e.palier_anglais : ""} · dernière séance : ${date(e.derniere_seance)}`)));
     const droite = el("div", { class: "ligne" });
     if (e.alertes) droite.append(el("span", { class: "badge" }, `${e.alertes} alerte${e.alertes > 1 ? "s" : ""}`));
     const voir = el("button", {}, "Voir"); voir.onclick = () => detail(e); droite.append(voir);
@@ -201,9 +201,10 @@ async function detail(e) {
   $("nouveau-secret").value = ""; $("erreur-secret").textContent = "";
   $("prenom-arabe").value = e.prenom_arabe || ""; $("prenom-arabe-ok").textContent = ""; $("erreur-prenom-arabe").textContent = "";
   $("nombre-exercices").value = e.exercices_par_seance || 10; $("nombre-ok").textContent = ""; $("deconnexion-ok").textContent = "";
-  const [alertes, prog, bilans, seances, parcours] = await Promise.all([
+  const [alertes, prog, bilans, seances, parcours, anglais] = await Promise.all([
     api(`/eleves/${e.id}/alertes`), api(`/eleves/${e.id}/progression`),
-    api(`/eleves/${e.id}/rapports`), api(`/eleves/${e.id}/seances`), api(`/eleves/${e.id}/parcours`)]);
+    api(`/eleves/${e.id}/rapports`), api(`/eleves/${e.id}/seances`), api(`/eleves/${e.id}/parcours`),
+    api(`/eleves/${e.id}/parcours?matiere=anglais`)]);
 
   // Parcours : tests à confirmer, puis la liste des paliers.
   const zp = $("parcours"); zp.innerHTML = "";
@@ -223,6 +224,23 @@ async function detail(e) {
     zp.append(el("div", { class: "ligne", style: `padding:4px 0;${p.etat === "actuel" ? "font-weight:700" : p.etat === "a_venir" ? "opacity:.6" : ""}` },
       el("span", { dir: "auto" }, `${icones[p.etat]} ${p.numero}. ${p.titre}`),
       el("span", { class: "doux" }, `${p.lecons_acquises}/${p.lecons} leçons acquises`)));
+  }
+  // Anglais (structure du Centre américain) : suivi des paliers et tests à confirmer.
+  zp.append(el("h3", { style: "margin:14px 0 4px" }, "🇺🇸 Anglais"));
+  for (const t of anglais.tests.filter((t) => t.statut === "a_confirmer")) {
+    const oui = el("button", {}, "Confirmer"), non = el("button", { class: "secondaire" }, "Refuser");
+    oui.onclick = async () => { await api(`/eleves/${e.id}/tests/${t.id}/decision`, { accepte: true }); detail(e); };
+    non.onclick = async () => { await api(`/eleves/${e.id}/tests/${t.id}/decision`, { accepte: false }); detail(e); };
+    zp.append(el("div", { class: "alerte", style: "border-color:var(--accent);background:var(--eleve)" },
+      el("strong", {}, `${e.prenom} a réussi le test de passage d'anglais (${Math.round((t.score || 0) * 100)} %).`), el("br"),
+      el("span", {}, `Palier proposé : ${t.palier_propose} · ${t.titre_palier}`), el("br"),
+      el("div", { class: "ligne", style: "justify-content:flex-start;margin-top:8px" }, oui, non)));
+  }
+  if (anglais.palier === null) zp.append(el("p", { class: "doux" }, "Pas encore commencé : l'enfant choisit « English » sur sa page."));
+  for (const p of anglais.paliers) {
+    zp.append(el("div", { class: "ligne", style: `padding:4px 0;${p.etat === "actuel" ? "font-weight:700" : p.etat === "a_venir" ? "opacity:.6" : ""}` },
+      el("span", {}, `${icones[p.etat]} ${p.numero}. ${p.titre}`),
+      el("span", { class: "doux" }, `${p.lecons_acquises}/${p.lecons} units acquises`)));
   }
   const sel = $("choix-palier"); sel.innerHTML = "";
   for (const p of parcours.paliers) sel.append(el("option", { value: p.numero }, `${p.numero}. ${p.titre}`));

@@ -19,6 +19,8 @@
   button:disabled { opacity:.5; cursor:wait; }
   #fil { flex:1; display:flex; flex-direction:column; gap:10px; overflow-y:auto; }
   .msg { padding:12px 14px; border-radius:14px; max-width:90%; white-space:pre-wrap; line-height:1.7; font-size:1.1rem; }
+  /* Chaque ligne prend le sens de sa langue (cours d'anglais : lignes anglaises et arabes mélangées). */
+  .msg.tuteur { unicode-bidi: plaintext; text-align: start; }
   .tuteur { background:var(--carte); border:1px solid var(--bord); align-self:flex-start; }
   .eleve { background:var(--eleve); align-self:flex-end; }
   .saisie { display:flex; gap:8px; }
@@ -29,7 +31,7 @@
   .entete { display:flex; justify-content:space-between; align-items:center; gap:8px; }
   [hidden] { display:none !important; }
   #nombres button { min-width:64px; font-size:1.4rem; }
-  #nombres button.choisi { outline:4px solid var(--choix-bord); }
+  #nombres button.choisi, #matieres button.choisi { outline:4px solid var(--choix-bord); }
 
   /* Mode CP : grosses lettres vocalisées, réponses par boutons, pas de clavier. */
   body.mode-cp .msg { font-size: 1.9rem; line-height: 2.1; }
@@ -42,6 +44,8 @@
   /* Voix (mode CP) */
   .ecouter { background:transparent; border:0; color:var(--accent); font-size:1.4rem; padding:4px 8px; cursor:pointer; }
   .msg.tuteur .ecouter { display:inline-block; margin-inline-start:8px; vertical-align:middle; }
+  .ecoute { background:var(--choix); color:var(--texte); border:2px solid var(--choix-bord); padding:6px 14px; margin:4px 6px; font-size:1.1rem; }
+  #micro { font-size:1.3rem; }
   .option { display:flex; flex-direction:column; align-items:center; gap:4px; }
   #choix .option .ecouter { display:inline-block; background:transparent; border:0; min-width:0; min-height:0; font-size:1.3rem; padding:0; }
   body.mode-cp #choix .option .ecouter { font-size:1.6rem; }
@@ -49,7 +53,7 @@
 </head>
 <body>
 <main>
-  <div class="entete"><h1>Tuteur IA — arabe</h1><span><span id="qui"></span> <button id="changer" class="secondaire" hidden style="padding:4px 10px;font-size:.9rem">Changer d'enfant</button></span></div>
+  <div class="entete"><h1 id="titre-app">Tuteur IA — arabe</h1><span><span id="qui"></span> <button id="changer" class="secondaire" hidden style="padding:4px 10px;font-size:.9rem">Changer d'enfant</button></span></div>
 
   <section id="ecran-famille" class="carte" hidden>
     <p style="font-size:1.3rem">Qui es-tu ? Touche ton prénom.</p>
@@ -71,6 +75,10 @@
   </section>
 
   <section id="ecran-accueil" class="carte" hidden>
+    <div id="matieres" style="display:flex;gap:8px;margin-bottom:12px">
+      <button type="button" data-matiere="arabe" class="secondaire">🇲🇦 العَرَبِيَّةُ</button>
+      <button type="button" data-matiere="anglais" class="secondaire">🇺🇸 English</button>
+    </div>
     <p id="mon-palier"></p>
     <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px">
       <label for="choix-palier-eleve">Choisis ton niveau :</label>
@@ -156,10 +164,14 @@ function choisirProfil(p) {
 }
 
 // --- Voix du téléphone (synthèse vocale intégrée au navigateur, gratuite, rien n'est envoyé) ---
-const voix = { liste: [] };
+const voix = { liste: [], anglaises: [] };
+let matiere = "arabe";  // matière choisie sur l'accueil (gardée sur l'appareil)
+try { matiere = localStorage.getItem("matiere") === "anglais" ? "anglais" : "arabe"; } catch {}
 function chargerVoix() {
   if (!("speechSynthesis" in window)) return;
-  voix.liste = speechSynthesis.getVoices().filter((v) => (v.lang || "").toLowerCase().startsWith("ar"));
+  const toutes = speechSynthesis.getVoices();
+  voix.liste = toutes.filter((v) => (v.lang || "").toLowerCase().startsWith("ar"));
+  voix.anglaises = toutes.filter((v) => (v.lang || "").toLowerCase().startsWith("en"));
   remplirChoixVoix();
 }
 if ("speechSynthesis" in window) { chargerVoix(); speechSynthesis.onvoiceschanged = chargerVoix; }
@@ -183,6 +195,12 @@ function meilleureVoix() {
   if (choisie) return choisie;
   return [...voix.liste].sort((a, b) => noteVoix(b) - noteVoix(a))[0] || null;
 }
+// Anglais : voix américaine de préférence (structure du Centre américain), la plus naturelle d'abord.
+function meilleureVoixAnglaise() {
+  const note = (v) => noteVoix(v) - ((v.lang || "").toLowerCase() === "ar-ma" ? 2 : 0)
+    + ((v.lang || "").toLowerCase().replace("_", "-") === "en-us" ? 3 : 0);
+  return [...(voix.anglaises || [])].sort((a, b) => note(b) - note(a))[0] || null;
+}
 function remplirChoixVoix() {
   const sel = $("choix-voix"); if (!sel) return;
   sel.innerHTML = "";
@@ -196,31 +214,44 @@ function remplirChoixVoix() {
   $("zone-choix-voix").hidden = voix.liste.length < 2;
 }
 
-// Texte lu : seulement l'arabe, sans symboles ni mise en forme ; les choix « (أ / ب) » sont lus avec une pause.
-function texteAPrononcer(texte) {
-  return texte
-    .replace(/ {2,}/g, "\n")                           // « مَ  مُ  مِ » (espaces doubles des cours) : une pause entre chaque
-    .replace(/يَا\s+[A-Za-zÀ-ÿ]+/g, "")                  // « يَا Adam » : prénom en lettres latines, non lu (ni le « يَا »)
+// Texte lu. En arabe : seulement l'arabe, sans symboles ni mise en forme ; les choix « (أ / ب) » sont lus
+// avec une pause. En anglais : l'anglais est lu par une voix anglaise, l'arabe (explications) par la voix arabe.
+function texteAPrononcer(texte, bilingue = matiere === "anglais") {
+  let t = texte
+    .replace(/\[\[🎧\s*([\s\S]+?)\]\]/g, "\n$1\n")     // texte d'écoute (exercice de Listening) : lu
+    .replace(/ {2,}/g, "\n");                          // « مَ  مُ  مِ » (espaces doubles des cours) : une pause entre chaque
+  if (!bilingue) t = t.replace(/يَا\s+[A-Za-zÀ-ÿ]+/g, "");  // « يَا Adam » : prénom en lettres latines, non lu
+  t = t
     .replace(/\p{Extended_Pictographic}/gu, "")       // emojis
     .replace(/[️‍]/g, "")
     .replace(/\(\s*\d+\s*\/\s*\d+\s*\)/g, "")          // numéro d'étape « (2/4) »
-    .replace(/ـ/g, "")                            // tatweel des formes de lettres (مـ ـمـ ـم)
-    .replace(/[A-Za-zÀ-ÿ]+/g, "")                      // le tuteur ne lit que l'arabe
-    .replace(/\s*[\/+]\s*/g, "، ")                      // choix « أ / ب » et formules « مَا + أَفْعَلَ » : petite pause
+    .replace(/ـ/g, "");                           // tatweel des formes de lettres (مـ ـمـ ـم)
+  if (!bilingue) t = t.replace(/[A-Za-zÀ-ÿ]+/g, "");   // cours d'arabe : le tuteur ne lit que l'arabe
+  return t
+    .replace(/\s*[\/+]\s*/g, bilingue ? "\n" : "، ")    // choix « أ / ب » et formules « مَا + أَفْعَلَ » : pause
     .replace(/[«»"()]/g, " ")
-    .replace(/[*_#`~|>=\[\]{}<•→←✓✗]/g, " ")           // mise en forme (gras, titres, puces) : jamais lue
+    .replace(/[*_#`~|>=\[\]{}<•→←↗↘✓✗⚠]/g, " ")        // mise en forme (gras, titres, puces, flèches) : jamais lue
     .replace(/(^|\n)\s*[-–]\s+/g, "$1")                // tirets de liste en début de ligne
-    .replace(/([\u064B-\u0650\u0652])\u0651/g, "\u0651$1") // شَدَّة avant la voyelle : mieux prononcée
+    .replace(/([ً-ِْ])ّ/g, "ّ$1") // شَدَّة avant la voyelle : mieux prononcée
     .replace(/[ \t]+/g, " ").trim();
 }
 
 // Découpé en phrases (lignes, puis . ؟ ! :) : lecture plus claire, pauses entre les phrases,
 // et pas de coupure des longs textes (certains navigateurs s'arrêtent au bout de quelques secondes).
-function phrases(texte) {
-  return texteAPrononcer(texte)
+function phrases(texte, bilingue = matiere === "anglais") {
+  return texteAPrononcer(texte, bilingue)
     .split(/\n+|(?<=[.؟?!:])\s+/)
     .map((p) => p.replace(/^[\s،,.:]+|[\s،,]+$/g, "").trim())
-    .filter((p) => /[ء-ي]/.test(p));
+    .filter((p) => /[ء-ي]/.test(p) || (bilingue && /[A-Za-z0-9]/.test(p)));
+}
+
+// Une phrase mélangée (« Hello! = مَرْحَبًا! ») est lue en morceaux, chacun avec la voix de sa langue.
+function morceauxDeLangue(phrase, bilingue) {
+  if (!bilingue) return [{ texte: phrase, langue: "ar" }];
+  return (phrase.match(/[؀-ۿ][^A-Za-z]*|[A-Za-z0-9][^؀-ۿ]*/g) || [])
+    .map((m) => m.replace(/^[\s،,:=]+|[\s،,:=]+$/g, "").trim())
+    .filter((m) => /[ء-يA-Za-z0-9]/.test(m))
+    .map((m) => ({ texte: m, langue: /[؀-ۿ]/.test(m) ? "ar" : "en" }));
 }
 
 // Les phrases sont lues l'une après l'autre, avec un vrai silence entre elles
@@ -233,21 +264,27 @@ function pauseApres(phrase) {
 }
 function parler(texte) {
   if (!("speechSynthesis" in window)) return false;
-  const morceaux = phrases(texte);
+  const bilingue = matiere === "anglais";
+  const morceaux = [];
+  for (const p of phrases(texte, bilingue)) {
+    const parties = morceauxDeLangue(p, bilingue);
+    parties.forEach((m, j) => morceaux.push({ ...m, pause: j + 1 < parties.length ? Math.round(150 / vitesseVoix()) : pauseApres(p) }));
+  }
   if (!morceaux.length) return false;
   speechSynthesis.cancel();
-  const v = meilleureVoix();
+  const v = meilleureVoix(), va = meilleureVoixAnglaise();
   const numero = ++numeroLecture;
   const dire = (i) => {
     if (numero !== numeroLecture) return;                 // lecture arrêtée ou remplacée
     if (i >= morceaux.length) { lectureEnCours = false; return; }
-    const u = new SpeechSynthesisUtterance(morceaux[i]);
-    u.lang = v ? v.lang : "ar"; if (v) u.voice = v;
+    const m = morceaux[i], voixM = m.langue === "en" ? va : v;
+    const u = new SpeechSynthesisUtterance(m.texte);
+    u.lang = voixM ? voixM.lang : (m.langue === "en" ? "en-US" : "ar"); if (voixM) u.voice = voixM;
     u.rate = vitesseVoix();
     let fini = false;
     u.onend = u.onerror = () => {
       if (fini) return; fini = true;
-      setTimeout(() => dire(i + 1), i + 1 < morceaux.length ? pauseApres(morceaux[i]) : 0);
+      setTimeout(() => dire(i + 1), i + 1 < morceaux.length ? m.pause : 0);
     };
     speechSynthesis.speak(u);
   };
@@ -285,6 +322,13 @@ function boutonEcouter(texte) {
 
 $("test-voix").onclick = () => {
   chargerVoix();
+  if (matiere === "anglais") {
+    const va = meilleureVoixAnglaise();
+    const ok = parler("Hello! My name is Sara. = مَرْحَبًا!");
+    $("info-voix").textContent = !ok ? "Ce navigateur ne sait pas lire à voix haute."
+      : va ? `Voix anglaise : ${va.name} (${va.lang}).` : "Aucune voix anglaise trouvée sur cet appareil.";
+    return;
+  }
   const v = meilleureVoix();
   const ok = parler("بَ بُ بِ. بَابٌ.");
   $("info-voix").textContent = !ok ? "Ce navigateur ne sait pas lire à voix haute."
@@ -295,6 +339,20 @@ $("test-voix").onclick = () => {
 // Gras **mot** affiché en gras ; les autres symboles de mise en forme (# titres, * isolés) sont retirés.
 // Construit avec des nœuds texte : aucun HTML venant du modèle n'est interprété.
 function afficherMisEnForme(div, texte) {
+  // Exercice d'écoute : le texte entre [[🎧 …]] n'est pas affiché ; un bouton le fait lire par la voix.
+  const parts = texte.split(/\[\[🎧\s*([\s\S]+?)\]\]/);
+  if (parts.length > 1) {
+    parts.forEach((morceau, i) => {
+      if (i % 2) {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "ecoute"; b.textContent = "🎧 Listen"; b.dir = "ltr";
+        b.onclick = (e) => { e.stopPropagation(); parler(morceau); };
+        div.appendChild(b);
+        if (!div.dataset.ecoute) { div.dataset.ecoute = "1"; setTimeout(() => parler(morceau), 400); }
+      } else afficherMisEnForme(div, morceau);
+    });
+    return;
+  }
   const propre = texte.replace(/^#+\s*/gm, "").replace(/(^|\n)\s*\*\s+/g, "$1• ");
   propre.split(/\*\*(.+?)\*\*/gs).forEach((morceau, i) => {
     const sansEtoiles = morceau.replace(/\*/g, "");
@@ -303,7 +361,9 @@ function afficherMisEnForme(div, texte) {
   });
 }
 
+let dernierMessage = "";
 function ajouter(texte, qui) {
+  if (qui === "tuteur") dernierMessage = texte;
   const div = document.createElement("div");
   div.className = "msg " + qui;
   div.dir = "auto";
@@ -323,6 +383,8 @@ function boutons(choix) {
   const zone = $("choix"); zone.innerHTML = "";
   const avecChoix = choix && choix.length;
   const liste = avecChoix ? [...choix, PAS_COMPRIS] : (profil === "P1" ? REPONSES_CP : [PAS_COMPRIS]);
+  // Exercice de Speaking (anglais) : l'élève dit la phrase au micro (ou l'écrit dans la case).
+  if (matiere === "anglais" && !avecChoix && /🎤 Speaking:/.test(dernierMessage)) zone.appendChild(boutonMicro());
   for (const c of liste) {
     const b = document.createElement("button");
     b.textContent = c; b.dir = "auto";
@@ -335,6 +397,34 @@ function boutons(choix) {
   }
 }
 
+// Micro (reconnaissance vocale du navigateur, en anglais américain). Chrome l'exige en HTTPS.
+function boutonMicro() {
+  const b = document.createElement("button");
+  b.id = "micro"; b.type = "button"; b.textContent = "🎤 Parler";
+  const Reconnaissance = window.SpeechRecognition || window.webkitSpeechRecognition;
+  b.onclick = () => {
+    if (!Reconnaissance) {
+      $("erreur-seance").textContent = "Le micro n'est pas disponible sur ce navigateur (utilise Chrome) : écris la phrase dans la case.";
+      return;
+    }
+    arreterLecture();
+    const rec = new Reconnaissance();
+    rec.lang = "en-US"; rec.interimResults = false; rec.maxAlternatives = 1;
+    let entendu = false;
+    rec.onresult = (e) => { entendu = true; envoyer(e.results[0][0].transcript); };
+    rec.onerror = (e) => {
+      $("erreur-seance").textContent = ["not-allowed", "service-not-allowed"].includes(e.error)
+        ? "Le micro est bloqué : autorise-le (icône du cadenas, à côté de l'adresse), ou écris la phrase dans la case."
+        : "Je n'ai pas bien entendu. Touche 🎤 et parle plus près du micro.";
+    };
+    rec.onend = () => { b.textContent = "🎤 Parler"; if (!entendu && !$("erreur-seance").textContent) $("erreur-seance").textContent = "Je n'ai rien entendu. Réessaie."; };
+    $("erreur-seance").textContent = "";
+    b.textContent = "🔴 Je t'écoute…";
+    try { rec.start(); } catch { b.textContent = "🎤 Parler"; }
+  };
+  return b;
+}
+
 async function occupe(action, zoneErreur) {
   if (occupeEnCours) return;
   occupeEnCours = true;
@@ -345,28 +435,39 @@ async function occupe(action, zoneErreur) {
 }
 
 // Accueil : position dans le parcours, et les boutons utiles à ce moment-là.
+let eleveCourant = null;
 function accueil(eleve) {
-  const DERNIER_PALIER = eleve.dernier_palier;
+  eleveCourant = eleve;
+  const anglais = matiere === "anglais";
+  const listePaliers = (anglais ? eleve.paliers_anglais : eleve.paliers) || [];
+  const DERNIER_PALIER = anglais ? listePaliers.length : eleve.dernier_palier;
+  const palierActuel = anglais ? eleve.palier_anglais : eleve.palier;
+  $("titre-app").textContent = anglais ? "Tuteur IA — English" : "Tuteur IA — arabe";
+  document.querySelectorAll("#matieres button").forEach((b) => {
+    b.classList.toggle("choisi", b.dataset.matiere === matiere);
+    b.onclick = () => { matiere = b.dataset.matiere; try { localStorage.setItem("matiere", matiere); } catch {} accueil(eleve); };
+  });
   $("qui").textContent = eleve.prenom_arabe || eleve.prenom; $("qui").dir = "auto";
   choisirProfil(eleve.profil); $("changer").hidden = false;
   $("vitesse-voix").value = String(vitesseVoix());
   // Tous les paliers sont ouverts : l'élève choisit librement celui qu'il travaille.
-  const positionne = eleve.palier !== null && eleve.palier !== undefined;
-  $("mon-palier").textContent = positionne ? `Ton palier : ${eleve.palier}/${DERNIER_PALIER} · ${eleve.titre_palier}` : "";
+  const positionne = palierActuel !== null && palierActuel !== undefined;
+  const titreActuel = positionne ? (listePaliers.find((p) => p.numero === palierActuel) || {}).titre : "";
+  $("mon-palier").textContent = positionne ? `Ton palier : ${palierActuel}/${DERNIER_PALIER} · ${titreActuel}` : "";
   $("mon-palier").dir = "auto";
   const sel = $("choix-palier-eleve"); sel.innerHTML = "";
-  for (const p of eleve.paliers || []) {
+  for (const p of listePaliers) {
     const o = document.createElement("option"); o.value = p.numero; o.textContent = `${p.numero}. ${p.titre}`; sel.appendChild(o);
   }
-  sel.value = String(eleve.palier || 1);
+  sel.value = String(palierActuel || 1);
   sel.onchange = () => occupe(async () => {
-    await api("/eleve/palier", { palier: Number(sel.value) }, "PUT");
+    await api("/eleve/palier", { palier: Number(sel.value), matiere }, "PUT");
     accueil(await api("/eleve/moi"));
   }, "erreur-accueil");
   $("invite-positionnement").hidden = true;
-  $("test-positionnement").hidden = positionne;   // facultatif : pour savoir où il en est
+  $("test-positionnement").hidden = positionne || anglais;   // facultatif : pour savoir où il en est
   $("commencer").hidden = false;
-  $("test-passage").hidden = !positionne || eleve.palier >= DERNIER_PALIER;
+  $("test-passage").hidden = !positionne || palierActuel >= DERNIER_PALIER;
   // Nombre d'exercices : celui réglé par le parent est proposé, l'enfant peut en choisir un autre.
   $("zone-nombre").hidden = false;
   const parDefaut = eleve.exercices_par_seance || 10;
@@ -419,7 +520,8 @@ function poserQuestion(q) {
   $("test-progression").textContent = `Palier ${q.palier} · ${q.titre_palier} · question ${q.numero}`;
   // Les choix s'affichent en boutons : on les retire de l'énoncé affiché.
   const enonce = q.choix.length ? q.enonce.replace(/\s*\([^()]*\/[^()]*\)\s*$/, "") : q.enonce;
-  $("test-question").textContent = enonce;
+  $("test-question").textContent = "";
+  afficherMisEnForme($("test-question"), enonce);
   $("test-question").appendChild(boutonEcouter(q.enonce));
   if (profil === "P1") parler(q.enonce);
   const zone = $("test-choix"); zone.innerHTML = "";
@@ -437,7 +539,7 @@ function poserQuestion(q) {
 
 async function lancerTest(type) {
   await occupe(async () => {
-    const r = await api("/eleve/tests", { type });
+    const r = await api("/eleve/tests", { type, matiere });
     testId = r.test_id;
     $("test-retour").textContent = ""; $("test-fin").hidden = true; $("erreur-test").textContent = "";
     afficher("ecran-test"); poserQuestion(r.question);
@@ -450,7 +552,8 @@ function repondreTest(texte) {
   texte = (texte || "").trim(); if (!texte) return;
   return occupe(async () => {
     const r = await api(`/eleve/tests/${testId}/reponses`, { reponse: texte });
-    const retour = { juste: "✓ أَحْسَنْتَ!", faux: "✗", a_vocaliser: "اُكْتُبِ الجَوَابَ بِالشَّكْلِ" }[r.verdict];
+    const retour = matiere === "anglais" ? { juste: "✓ Well done!", faux: "✗" }[r.verdict]
+      : { juste: "✓ أَحْسَنْتَ!", faux: "✗", a_vocaliser: "اُكْتُبِ الجَوَابَ بِالشَّكْلِ" }[r.verdict];
     $("test-retour").textContent = retour; $("test-retour").dir = "auto";
     if (r.resultat) return finTest(r.resultat);
     if (r.question) poserQuestion(r.question);
@@ -482,7 +585,7 @@ $("valider-code").onclick = () => occupe(async () => {
 }, "erreur-code");
 
 $("commencer").onclick = () => occupe(async () => {
-  const r = await api("/eleve/seances", nombreChoisi ? { nombre: nombreChoisi } : {});
+  const r = await api("/eleve/seances", nombreChoisi ? { nombre: nombreChoisi, matiere } : { matiere });
   seanceId = r.seance_id; $("fil").innerHTML = "";
   afficher("ecran-seance");
   ajouter(r.reponse, "tuteur");

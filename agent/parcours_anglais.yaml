@@ -1,0 +1,21 @@
+# Parcours d'anglais : structure du Centre américain (American Language Center, Maroc), en une seule ligne :
+# Kids (C1 à C6), Juniors (J1 à J6), puis Adults (Beginning 1-6, Intermediate 1-6, Advanced 1-6).
+# Contenu de chaque niveau : Core Inventory for General English (British Council / EAQUALS), niveaux du CECR.
+# Chaque palier a un identifiant fixe (enregistré pour chaque élève dans eleves.palier_anglais) ;
+# son numéro vient de sa position : on peut insérer Kids et Juniors avant Beginning plus tard.
+# explications : langue des cours et des aides (arabe vocalisé jusqu'à Beginning 6, puis anglais).
+# Leçons (notions) : agent/tools/exercices_anglais_*.yaml ; cours : docs/cours/anglais_*.md.
+
+seuil_passage: 0.8
+paliers:
+- id: adults-beginning-1
+  titre: Beginning 1 — Hello! (the verb to be)
+  description: "Adults, Beginning 1 (A1) : saluer, se présenter, épeler, pays et nationalités, nombres, métiers, famille ; verbe to be, a/an, adjectifs possessifs."
+  explications: arabe
+  notions:
+  - "Beginning 1 · Unit 1: Hello!"
+  - "Beginning 1 · Unit 2: Where are you from?"
+  - "Beginning 1 · Unit 3: Numbers and age"
+  - "Beginning 1 · Unit 4: Are you a student?"
+  - "Beginning 1 · Unit 5: Jobs"
+  - "Beginning 1 · Unit 6: My family"

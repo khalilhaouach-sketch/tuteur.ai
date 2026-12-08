@@ -118,7 +118,7 @@ def test_eleve_sans_donnees_superflues(client):
     client.post("/eleves", json={"prenom": "Yasmine", "profil": "P2"})
     colonnes = {c[1] for c in db.ouvrir().execute("PRAGMA table_info(eleves)")}
     # Un réglage (nombre d'exercices proposé) et le mot secret haché : pas de donnée personnelle superflue.
-    assert colonnes == {"id", "parent_id", "prenom", "profil", "palier", "exercices_par_seance", "secret_hash", "prenom_arabe", "cree_le"}
+    assert colonnes == {"id", "parent_id", "prenom", "profil", "palier", "exercices_par_seance", "secret_hash", "prenom_arabe", "palier_anglais", "cree_le"}
 
 
 def test_profil_invalide(client):
@@ -172,7 +172,7 @@ def test_parcours_complet(client, appareil_eleve):
 
     r = appareil_eleve.post("/eleve/connexion", json={"code": code})
     assert r.status_code == 200
-    assert r.json() == {"id": eleve["id"], "prenom": "Yasmine", "profil": "P2", "palier": None, "titre_palier": None, "dernier_palier": None, "exercices_par_seance": 10, "secret_defini": None, "prenom_arabe": None, "paliers": None}
+    assert r.json() == {"id": eleve["id"], "prenom": "Yasmine", "profil": "P2", "palier": None, "titre_palier": None, "dernier_palier": None, "exercices_par_seance": 10, "secret_defini": None, "prenom_arabe": None, "paliers": None, "palier_anglais": None, "paliers_anglais": None}
     # L'appareil se souvient de l'élève.
     assert appareil_eleve.get("/eleve/moi").json()["prenom"] == "Yasmine"
     # L'élève n'a pas accès à l'espace parent.

@@ -323,8 +323,14 @@ def test_outils_limites_a_l_eleve_de_la_seance(client, appareil_eleve, eleve_con
 def test_donnees_exemple_coherentes():
     from agent.tools._commun import a_des_voyelles, comparer
 
+    from agent.tools.corriger import evaluer
+
     for ex_id, (notion, ex) in EXERCICES.items():
         assert ex["reponses"] and ex["indice"] and ex["explication"], ex_id
+        if ex.get("langue") == "en":  # anglais : chaque réponse est jugée juste, chaque erreur fausse
+            assert all(evaluer(ex, r)[0] == "juste" for r in ex["reponses"]), ex_id
+            assert all(evaluer(ex, e)[0] == "faux" for e in ex["erreurs"]), ex_id
+            continue
         for r in ex["reponses"]:
             assert a_des_voyelles(r) or r == "آ", (ex_id, r)  # réponses de référence vocalisées (آ porte sa madda)
         for erreur in ex["erreurs"]:
@@ -339,8 +345,9 @@ def test_banque_1ac_complete():
 
     # 28 lettres + 11 leçons de transition + 34 du primaire + 23 de 1AC + 29 du collège (2AC, 3AC),
     # chacune dans un palier du parcours.
-    assert len(NOTIONS) == 125
-    assert sorted(n for p in parcours.PALIERS for n in p["notions"]) == sorted(NOTIONS)
+    arabe = [n for n, d in NOTIONS.items() if d["matiere"] == "arabe"]
+    assert len(arabe) == 125
+    assert sorted(n for p in parcours.PALIERS for n in p["notions"]) == sorted(arabe)
     for notion, d in NOTIONS.items():
         assert {e["difficulte"] for e in d["exercices"]} == {1, 2, 3}, notion
         # Lettres et transition : plus de 10 exercices par leçon ; primaire, 1AC et collège : 13.

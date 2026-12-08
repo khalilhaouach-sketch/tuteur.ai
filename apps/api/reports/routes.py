@@ -25,7 +25,7 @@ OUTILS_LISIBLES = {
 def tableau(parent_id: int = Depends(parent_connecte), db=Depends(get_db)):
     """Les élèves du parent, avec leurs alertes non lues et leur dernière séance."""
     lignes = db.execute(
-        "SELECT e.id, e.prenom, e.profil, e.palier, e.exercices_par_seance, e.secret_hash IS NOT NULL AS secret_defini, e.prenom_arabe,"
+        "SELECT e.id, e.prenom, e.profil, e.palier, e.exercices_par_seance, e.secret_hash IS NOT NULL AS secret_defini, e.prenom_arabe, e.palier_anglais,"
         " (SELECT COUNT(*) FROM alertes a WHERE a.eleve_id = e.id AND a.vue_le IS NULL) AS alertes,"
         " (SELECT MAX(debut) FROM seances s WHERE s.eleve_id = e.id) AS derniere_seance"
         " FROM eleves e WHERE e.parent_id = ? ORDER BY e.id",
@@ -33,7 +33,8 @@ def tableau(parent_id: int = Depends(parent_connecte), db=Depends(get_db)):
     ).fetchall()
     from agent import parcours
 
-    return [{**dict(l), "palier": parcours.numero_de(l["palier"])} for l in lignes]
+    return [{**dict(l), "palier": parcours.numero_de(l["palier"]),
+             "palier_anglais": parcours.numero_de(l["palier_anglais"], "anglais")} for l in lignes]
 
 
 @router.get("/eleves/{eleve_id}/progression")

@@ -67,11 +67,11 @@ def _parcours(db: sqlite3.Connection, eleve_id: int) -> list[str]:
     return lignes
 
 
-def lecon_suivante(db: sqlite3.Connection, eleve_id: int) -> str | None:
+def lecon_suivante(db: sqlite3.Connection, eleve_id: int, matiere: str = "arabe") -> str | None:
     """Première leçon non acquise du palier actuel (les paliers précédents sont validés)."""
     from agent import parcours
 
-    p = parcours.palier(parcours.palier_eleve(db, eleve_id) or 1)
+    p = parcours.palier(parcours.palier_eleve(db, eleve_id, matiere) or 1, matiere)
     acquises = {
         r["intitule"]
         for r in db.execute(

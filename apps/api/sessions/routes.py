@@ -3,6 +3,7 @@
 import json
 import logging
 from functools import lru_cache
+from typing import Literal
 
 import anthropic
 from fastapi import APIRouter, Depends, HTTPException, status
@@ -49,6 +50,7 @@ def _exiger(tuteur: Tuteur | None) -> Tuteur:
 
 class Debut(BaseModel):
     nombre: int | None = Field(default=None, ge=1, le=50)  # nombre d'exercices choisi par l'enfant
+    matiere: Literal["arabe", "anglais"] = "arabe"
 
 
 class Message(BaseModel):
@@ -102,15 +104,16 @@ def choix_en_cours(db, seance_id: int) -> list[str]:
 @router.post("/eleve/seances", status_code=status.HTTP_201_CREATED)
 def commencer(debut: Debut | None = None, eleve_id: int = Depends(eleve_connecte), db=Depends(get_db),
               tuteur=Depends(get_tuteur)):
-    profil, palier, par_defaut = db.execute(
-        "SELECT profil, palier, exercices_par_seance FROM eleves WHERE id = ?", (eleve_id,)
+    from agent import parcours
+
+    matiere = debut.matiere if debut else "arabe"
+    profil, par_defaut = db.execute(
+        "SELECT profil, exercices_par_seance FROM eleves WHERE id = ?", (eleve_id,)
     ).fetchone()
     if profil not in PROFILS:
         raise HTTPException(status.HTTP_400_BAD_REQUEST, "Ce profil sera bientôt disponible.")
-    if palier is None:  # tous les paliers sont libres : sans choix, on commence au premier
-        from agent import parcours
-
-        parcours.fixer_palier(db, eleve_id, 1)
+    if parcours.palier_eleve(db, eleve_id, matiere) is None:  # paliers libres : sans choix, on commence au premier
+        parcours.fixer_palier(db, eleve_id, 1, matiere)
     pause = limites.pause_restante(db, eleve_id)
     if pause:
         raise HTTPException(
@@ -122,14 +125,14 @@ def commencer(debut: Debut | None = None, eleve_id: int = Depends(eleve_connecte
         "UPDATE seances SET fin = ?, fin_raison = 'nouvelle' WHERE eleve_id = ? AND fin IS NULL", (now, eleve_id)
     )
     seance_id = db.execute(
-        "INSERT INTO seances (eleve_id, debut) VALUES (?, ?)", (eleve_id, now)
+        "INSERT INTO seances (eleve_id, debut, matiere) VALUES (?, ?, ?)", (eleve_id, now, matiere)
     ).lastrowid
-    if profil in MODE_SANS_IA:
+    if profil in MODE_SANS_IA or matiere == "anglais":  # l'anglais est toujours mené sans IA
         # Séance menée par le serveur à partir des contenus stockés : aucun appel à l'API pour l'ouvrir.
         objectif = (debut.nombre if debut and debut.nombre else None) or par_defaut
         reponse = seance_locale.ouvrir(db, eleve_id, seance_id, objectif)
         return {"seance_id": seance_id, "reponse": reponse, "choix": seance_locale.choix_courants(db, seance_id),
-                "profil": profil, "objectif": objectif}
+                "profil": profil, "objectif": objectif, "matiere": matiere}
     try:
         reponse = _exiger(tuteur).ouvrir_seance(db, eleve_id, seance_id)
     except TuteurIndisponible:

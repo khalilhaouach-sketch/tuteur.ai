@@ -107,7 +107,7 @@ def test_passage_reussi_puis_confirme(client, appareil_eleve):
         r = _repondre(appareil_eleve, tid, juste=True)
         assert r["verdict"] == "juste"
     assert r["resultat"] == {"statut": "a_confirmer", "palier_propose": 5, "score": 1.0,
-                             "titre_palier": parcours.palier(5)["titre"]}
+                             "titre_palier": parcours.palier(5)["titre"], "matiere": "arabe"}
     client.post(f"/eleves/{eleve['id']}/tests/{tid}/decision", json={"accepte": True})
     assert appareil_eleve.get("/eleve/moi").json()["palier"] == 5
 

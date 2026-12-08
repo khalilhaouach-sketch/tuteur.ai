@@ -30,6 +30,7 @@ def initialiser() -> None:
     """Crée les tables manquantes (sans effet sur les tables existantes)."""
     conn = ouvrir()
     try:
+        _notions_toutes_matieres(conn)
         conn.executescript(SCHEMA.read_text(encoding="utf-8"))
         _ajouter_colonnes_manquantes(conn)
         _paliers_en_identifiants(conn)
@@ -47,8 +48,10 @@ _COLONNES_AJOUTEES = {
                 "exercice_en_cours": "TEXT",
                 "aide_donnee": "INTEGER NOT NULL DEFAULT 0",
                 "exercices_faits": "INTEGER NOT NULL DEFAULT 0",
-                "etape_cours": "INTEGER"},
-    "eleves": {"palier": "TEXT", "exercices_par_seance": "INTEGER NOT NULL DEFAULT 10", "secret_hash": "TEXT", "prenom_arabe": "TEXT"},
+                "etape_cours": "INTEGER",
+                "matiere": "TEXT NOT NULL DEFAULT 'arabe' CHECK (matiere IN ('arabe', 'anglais'))"},
+    "eleves": {"palier": "TEXT", "exercices_par_seance": "INTEGER NOT NULL DEFAULT 10", "secret_hash": "TEXT",
+               "prenom_arabe": "TEXT", "palier_anglais": "TEXT"},
 }
 
 
@@ -88,3 +91,32 @@ def _paliers_en_identifiants(conn: sqlite3.Connection) -> None:
                 f"UPDATE {table} SET {colonne} = ? WHERE CAST({colonne} AS TEXT) = ?",
                 (palier_id, str(numero)),
             )
+
+
+def _notions_toutes_matieres(conn: sqlite3.Connection) -> None:
+    """Bases d'avant l'anglais : la table notions n'acceptait que matiere = 'arabe'. SQLite ne sait pas changer
+    une contrainte : on reconstruit la table (méthode recommandée par SQLite), identifiants conservés."""
+    ligne = conn.execute("SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'notions'").fetchone()
+    if ligne is None or "matiere = 'arabe'" not in ligne[0]:
+        return
+    conn.commit()
+    conn.execute("PRAGMA foreign_keys = OFF")
+    try:
+        conn.executescript("""
+            BEGIN;
+            CREATE TABLE notions_nouvelle (
+                id                  INTEGER PRIMARY KEY,
+                matiere             TEXT NOT NULL DEFAULT 'arabe' CHECK (matiere IN ('arabe', 'anglais')),
+                niveau              TEXT NOT NULL CHECK (niveau IN ('P1', 'P2')),
+                intitule            TEXT NOT NULL,
+                reference_programme TEXT,
+                UNIQUE (niveau, intitule)
+            );
+            INSERT INTO notions_nouvelle (id, matiere, niveau, intitule, reference_programme)
+                SELECT id, matiere, niveau, intitule, reference_programme FROM notions;
+            DROP TABLE notions;
+            ALTER TABLE notions_nouvelle RENAME TO notions;
+            COMMIT;
+        """)
+    finally:
+        conn.execute("PRAGMA foreign_keys = ON")

@@ -23,14 +23,15 @@ CREATE TABLE IF NOT EXISTS eleves (
     exercices_par_seance INTEGER NOT NULL DEFAULT 10,  -- nombre proposé à l'enfant, réglé par le parent
     secret_hash TEXT,                          -- mot secret de l'enfant (haché) : il entre seul avec prénom + mot secret
     prenom_arabe TEXT,                         -- le même prénom écrit en arabe (affiché et prononcé par la voix)
+    palier_anglais TEXT,                       -- identifiant du palier dans le parcours d'anglais
     cree_le   TEXT    NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_eleves_parent ON eleves(parent_id);
 
--- Notions du programme (arabe uniquement).
+-- Notions du programme (leçons d'arabe et d'anglais).
 CREATE TABLE IF NOT EXISTS notions (
     id                  INTEGER PRIMARY KEY,
-    matiere             TEXT NOT NULL DEFAULT 'arabe' CHECK (matiere = 'arabe'),
+    matiere             TEXT NOT NULL DEFAULT 'arabe' CHECK (matiere IN ('arabe', 'anglais')),
     niveau              TEXT NOT NULL CHECK (niveau IN ('P1', 'P2')),
     intitule            TEXT NOT NULL,
     reference_programme TEXT,                     -- lien vers le passage du programme
@@ -55,7 +56,8 @@ CREATE TABLE IF NOT EXISTS seances (
     exercice_en_cours TEXT,
     aide_donnee INTEGER NOT NULL DEFAULT 0,
     exercices_faits INTEGER NOT NULL DEFAULT 0,
-    etape_cours INTEGER                           -- leçon découpée en étapes : étape affichée (NULL : exercice)
+    etape_cours INTEGER,                          -- leçon découpée en étapes : étape affichée (NULL : exercice)
+    matiere TEXT NOT NULL DEFAULT 'arabe' CHECK (matiere IN ('arabe', 'anglais'))
 );
 CREATE INDEX IF NOT EXISTS idx_seances_eleve ON seances(eleve_id);
 

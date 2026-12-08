@@ -91,6 +91,8 @@ class Eleve(BaseModel):
     secret_defini: bool | None = None
     prenom_arabe: str | None = None
     paliers: list[dict] | None = None
+    palier_anglais: int | None = None
+    paliers_anglais: list[dict] | None = None
 
 
 _PRENOM_ARABE = re.compile(r"^[\u0621-\u064A\u064B-\u0652\u0670 ]+$")
@@ -376,8 +378,11 @@ def eleve_actuel(eleve_id: int = Depends(eleve_connecte), db=Depends(get_db)):
     from agent import parcours
 
     ligne = dict(db.execute(
-        "SELECT id, prenom, prenom_arabe, profil, palier, exercices_par_seance FROM eleves WHERE id = ?", (eleve_id,)
+        "SELECT id, prenom, prenom_arabe, profil, palier, palier_anglais, exercices_par_seance FROM eleves WHERE id = ?",
+        (eleve_id,),
     ).fetchone())
+    ligne["palier_anglais"] = parcours.numero_de(ligne["palier_anglais"], "anglais")
+    ligne["paliers_anglais"] = [{"numero": p["numero"], "titre": p["titre"]} for p in parcours.paliers("anglais")]
     ligne["palier"] = parcours.numero_de(ligne["palier"])
     ligne["titre_palier"] = parcours.palier(ligne["palier"])["titre"] if ligne["palier"] else None
     ligne["dernier_palier"] = parcours.DERNIER
@@ -388,6 +393,7 @@ def eleve_actuel(eleve_id: int = Depends(eleve_connecte), db=Depends(get_db)):
 
 class ChoixPalier(BaseModel):
     palier: int = Field(ge=1)
+    matiere: Literal["arabe", "anglais"] = "arabe"
 
 
 @router.put("/eleve/palier", tags=["espace élève"])
@@ -395,7 +401,8 @@ def choisir_palier(choix: ChoixPalier, eleve_id: int = Depends(eleve_connecte), 
     """L'élève choisit librement le palier qu'il veut travailler (le parent suit ce qu'il fait)."""
     from agent import parcours
 
-    if choix.palier > parcours.DERNIER:
+    if choix.palier > parcours.dernier(choix.matiere):
         raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "Ce palier n'existe pas.")
-    parcours.fixer_palier(db, eleve_id, choix.palier)
-    return {"palier": choix.palier, "titre_palier": parcours.palier(choix.palier)["titre"]}
+    parcours.fixer_palier(db, eleve_id, choix.palier, choix.matiere)
+    return {"palier": choix.palier, "matiere": choix.matiere,
+            "titre_palier": parcours.palier(choix.palier, choix.matiere)["titre"]}

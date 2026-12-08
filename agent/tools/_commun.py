@@ -5,7 +5,8 @@ import sqlite3
 
 from agent.tools.donnees_exemple import EXERCICES, NOTIONS
 
-NOMS_NOTIONS = sorted(NOTIONS)
+# L'agent IA complet (agent/core.py) ne travaille que l'arabe : ses outils ne voient pas les notions d'anglais.
+NOMS_NOTIONS = sorted(n for n, d in NOTIONS.items() if d["matiere"] == "arabe")
 
 
 class ErreurOutil(Exception):
@@ -99,8 +100,8 @@ def notion_id(db: sqlite3.Connection, intitule: str) -> int:
     niveau = NOTIONS[intitule]["niveau"]
     db.execute(
         "INSERT OR IGNORE INTO notions (matiere, niveau, intitule, reference_programme)"
-        " VALUES ('arabe', ?, ?, ?)",
-        (niveau, intitule, "exemple"),
+        " VALUES (?, ?, ?, ?)",
+        (NOTIONS[intitule]["matiere"], niveau, intitule, "exemple"),
     )
     (nid,) = db.execute(
         "SELECT id FROM notions WHERE niveau = ? AND intitule = ?", (niveau, intitule)
@@ -127,3 +128,57 @@ def schema(proprietes: dict, requis: list[str] | None = None) -> dict:
         "required": requis if requis is not None else list(proprietes),
         "additionalProperties": False,
     }
+
+
+# --- Anglais ----------------------------------------------------------------------------
+
+_CONTRACTIONS = {
+    "i'm": "i am", "you're": "you are", "we're": "we are", "they're": "they are", "he's": "he is",
+    "she's": "she is", "it's": "it is", "that's": "that is", "what's": "what is", "where's": "where is",
+    "who's": "who is", "there's": "there is", "here's": "here is", "how's": "how is",
+    "isn't": "is not", "aren't": "are not", "wasn't": "was not", "weren't": "were not",
+    "don't": "do not", "doesn't": "does not", "didn't": "did not", "can't": "cannot", "couldn't": "could not",
+    "won't": "will not", "wouldn't": "would not", "shouldn't": "should not", "haven't": "have not",
+    "hasn't": "has not", "hadn't": "had not", "mustn't": "must not",
+    "i've": "i have", "you've": "you have", "we've": "we have", "they've": "they have",
+    "i'll": "i will", "you'll": "you will", "he'll": "he will", "she'll": "she will", "we'll": "we will",
+    "they'll": "they will", "it'll": "it will", "i'd": "i would", "you'd": "you would", "he'd": "he would",
+    "she'd": "she would", "we'd": "we would", "they'd": "they would", "let's": "let us",
+}
+_UNITES = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven",
+           "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"]
+_DIZAINES = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"]
+
+
+def _en_lettres(nombre: int) -> str:
+    """Nombre en toutes lettres (0 à 999) : la reconnaissance vocale écrit « 13 », l'exercice « thirteen »."""
+    if nombre < 20:
+        return _UNITES[nombre]
+    if nombre < 100:
+        return _DIZAINES[nombre // 10] + (" " + _UNITES[nombre % 10] if nombre % 10 else "")
+    reste = nombre % 100
+    return _UNITES[nombre // 100] + " hundred" + (" " + _en_lettres(reste) if reste else "")
+
+
+def normaliser_anglais(texte: str, contractions: bool = True) -> str:
+    """Forme comparable d'une réponse en anglais : minuscules, sans ponctuation, contractions développées,
+    nombres en lettres (« I'm 13. » = « I am thirteen »)."""
+    texte = texte.lower().replace("’", "'").replace("‘", "'").replace("can not", "cannot")
+    texte = re.sub(r"\d{1,3}", lambda m: " " + _en_lettres(int(m.group())) + " ", texte)
+    texte = _TASHKEEL.sub("", texte)  # choix écrits en arabe (traductions) : comparés sans voyelles
+    mots = re.findall(r"[a-z]+(?:'[a-z]+)?|[\u0621-\u064A]+", texte.replace("-", " "))
+    return " ".join(_CONTRACTIONS.get(m, m) if contractions else m for m in mots)
+
+
+def comparer_anglais(reponse: str, attendue: str, tolerance: float = 1.0, contractions: bool = True) -> bool:
+    """Juste si les deux réponses sont identiques une fois normalisées. Avec une tolérance (< 1), pour les
+    réponses dites au micro : assez proches mot à mot (la reconnaissance vocale fait de petites erreurs).
+    contractions=False : « she's » et « she is » sont différents (réponses courtes : « Yes, she is »)."""
+    r, a = normaliser_anglais(reponse, contractions), normaliser_anglais(attendue, contractions)
+    if r == a:
+        return True
+    if tolerance >= 1 or not r:
+        return False
+    from difflib import SequenceMatcher
+
+    return SequenceMatcher(None, r.split(), a.split()).ratio() >= tolerance

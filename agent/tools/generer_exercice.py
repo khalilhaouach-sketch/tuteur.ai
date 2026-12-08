@@ -28,8 +28,8 @@ def executer(ctx, entree: dict) -> dict:
     from agent import parcours
 
     numero = palier_de_l_eleve(ctx)
-    if notion not in parcours.notions_accessibles(numero):
-        actuelles = parcours.palier(numero)["notions"]
+    if notion not in parcours.notions_accessibles(numero, ctx.matiere):
+        actuelles = parcours.palier(numero, ctx.matiere)["notions"]
         raise ErreurOutil(
             f"notion au-delà du palier de l'élève (palier {numero}). Notions de son palier : {', '.join(actuelles)}"
         )
@@ -70,7 +70,7 @@ def executer(ctx, entree: dict) -> dict:
 def palier_de_l_eleve(ctx) -> int:
     from agent import parcours
 
-    return parcours.palier_eleve(ctx.db, ctx.eleve_id) or 1
+    return parcours.palier_eleve(ctx.db, ctx.eleve_id, ctx.matiere) or 1
 
 
 def exercice_suivant(ctx) -> dict:
@@ -92,8 +92,17 @@ def exercice_suivant(ctx) -> dict:
         for r in ctx.db.execute("SELECT DISTINCT exercice FROM tentatives WHERE eleve_id = ? AND verdict = 'juste'",
                                 (ctx.eleve_id,))
     }
-    palier = parcours.palier(palier_de_l_eleve(ctx))
-    premiere = memoire.lecon_suivante(ctx.db, ctx.eleve_id)
+    palier = parcours.palier(palier_de_l_eleve(ctx), ctx.matiere)
+    if ctx.matiere == "anglais":
+        # Anglais : chaque unit se fait en entier, dans l'ordre des rubriques (Vocabulary, Grammar, Functions,
+        # Pronunciation, Listening, Reading, Writing, Speaking) ; on passe à l'unit suivante quand tous ses
+        # exercices ont été réussis au moins une fois. Ensuite, révision des leçons pas encore acquises.
+        for notion in palier["notions"]:
+            for e in NOTIONS[notion]["exercices"]:
+                if e["id"] not in termines and jamais_reussis(e):
+                    return {"exercice_id": e["id"], "notion": notion, "enonce": e["enonce"],
+                            "choix": choix_de_l_enonce(e["enonce"])}
+    premiere = memoire.lecon_suivante(ctx.db, ctx.eleve_id, ctx.matiere)
     if premiere is None:
         return {"palier_termine": True,
                 "consigne": "Toutes les leçons du palier sont acquises : félicite l'élève et propose le test de passage."}

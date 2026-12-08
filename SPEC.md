@@ -302,7 +302,32 @@ Quatre paliers de langue après la 1AC (`2ac-1`, `2ac-2`, `3ac-1`, `3ac-2`), 29 
 par leçon (`agent/tools/exercices_college.yaml`) et un résumé de cours par leçon
 (`docs/cours/parcours_college.md`). La liste des leçons a été proposée sans le programme officiel sous les yeux :
 elle est à caler sur les manuels. Phase 8 (à venir) : le lycée, filières scientifiques (et lettres, à confirmer),
-la langue d'abord (grammaire, البلاغة، العروض), les textes et la littérature ensuite.
+la langue d'abord (grammaire, البلاغة، العروض), les textes et la littérature ensuite (reporté à la demande du parent).
+
+### Phase 9 : l'anglais (structure du Centre américain)
+
+Deuxième matière, demandée par le parent (programme détaillé et sources : `PROGRAMME_ANGLAIS.md`).
+- **Structure** : celle de l'American Language Center (Maroc), en une seule ligne : Kids C1-C6, Juniors J1-J6,
+  puis Adults Beginning 1-6, Intermediate 1-6, Advanced 1-6 (30 paliers). Contenu de chaque niveau : Core
+  Inventory for General English (British Council / EAQUALS), niveaux du CECR. Anglais américain (voix en-US).
+- **Ordre de réalisation** (choix du parent) : Adults d'abord, à partir de Beginning 1. Fait : Beginning 1
+  (6 units). Kids et Juniors seront insérés avant Beginning (identifiants fixes : les élèves ne bougent pas).
+- **Leçon (unit)** : cours en étapes (`docs/cours/anglais_*.md`) puis 13 exercices
+  (`agent/tools/exercices_anglais_*.yaml`) couvrant les 8 rubriques dans l'ordre : Vocabulary, Grammar,
+  Functions, Pronunciation, Listening, Reading, Writing, Speaking. On passe à l'unit suivante quand tous ses
+  exercices ont été réussis une fois.
+- **Langue des explications** : arabe vocalisé jusqu'à Beginning 6, puis anglais (`explications` du palier).
+- **Correction** : sans majuscules ni ponctuation, contractions acceptées (I'm = I am, sauf réponses courtes),
+  nombres en chiffres ou en lettres ; au micro, petites erreurs de reconnaissance admises (`tolerance`).
+- **Écoute** : `[[🎧 texte]]` dans un énoncé n'est pas affiché ; un bouton « 🎧 Listen » le fait lire.
+- **Speaking** : bouton « 🎤 Parler » (reconnaissance vocale du navigateur, en-US ; Chrome, HTTPS). Le son est
+  traité par le service de reconnaissance du navigateur (Google pour Chrome), rien n'est gardé par le tuteur ;
+  sans micro, l'élève écrit la phrase.
+- **Voix** : lecture bilingue, l'anglais par une voix anglaise, l'arabe par la voix arabe ; chaque ligne
+  s'affiche dans le sens de sa langue.
+- **Données** : `eleves.palier_anglais`, `seances.matiere`, `notions.matiere` (arabe ou anglais) ; les séances
+  d'anglais sont toujours sans IA (l'IA ne répond qu'aux questions, avec une consigne propre à l'anglais) ;
+  le parent suit l'anglais dans la fiche de l'enfant et confirme les tests de passage d'anglais.
 
 ## Plan de construction avec Claude Code
 

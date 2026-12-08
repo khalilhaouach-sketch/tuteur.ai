@@ -1,0 +1,721 @@
+# Banque d'exercices d'anglais — Adults, Beginning 1 (A1). Structure du Centre américain ; contenu : Core Inventory (British Council / EAQUALS).
+# 13 exercices par unit, toutes les rubriques : Vocabulary, Grammar, Functions, Pronunciation, Listening, Reading, Writing, Speaking.
+# [[🎧 texte]] : texte lu par la voix anglaise sans être affiché (écoute). 🎤 : réponse dite au micro (tolerance : écart admis).
+# Correction anglaise : sans majuscules ni ponctuation, contractions acceptées (I'm = I am), sauf contractions_exactes.
+# Aides en arabe vocalisé.
+
+niveau: P2
+matiere: anglais
+notions:
+- notion: 'Beginning 1 · Unit 1: Hello!'
+  exercices:
+  - id: en-b1-u1-01
+    difficulte: 1
+    enonce: '📖 Vocabulary: «Good morning!» = ? (صَبَاحَ الخَيْرِ / مَسَاءَ الخَيْرِ / مَعَ السَّلَامَةِ)'
+    reponses:
+    - صَبَاحَ الخَيْرِ
+    erreurs:
+      مَسَاءَ الخَيْرِ: confusion matin / soir
+    indice: morning = الصَّبَاحُ.
+    explication: '«Good morning» تَحِيَّةُ الصَّبَاحِ: صَبَاحَ الخَيْرِ.'
+  - id: en-b1-u1-02
+    difficulte: 1
+    enonce: '📖 Vocabulary: مَعَ السَّلَامَةِ = ? (Hello! / Goodbye! / Thank you.)'
+    reponses:
+    - Goodbye!
+    erreurs:
+      Hello!: salutation d'arrivée / de départ
+    indice: نَقُولُهَا عِنْدَمَا نَذْهَبُ.
+    explication: «Goodbye» أَوْ «Bye» = مَعَ السَّلَامَةِ.
+  - id: en-b1-u1-03
+    difficulte: 2
+    enonce: '📖 Vocabulary: «Thank you.» = ? (شُكْرًا / عَفْوًا / تَشَرَّفْنَا)'
+    reponses:
+    - شُكْرًا
+    erreurs: {}
+    indice: نَقُولُهَا لِمَنْ يُسَاعِدُنَا.
+    explication: «Thank you» = شُكْرًا.
+  - id: en-b1-u1-04
+    difficulte: 1
+    enonce: '📐 Grammar: ___ Sara. (I am / I is / I are)'
+    reponses:
+    - I am
+    erreurs:
+      I is: accord de to be
+      I are: accord de to be
+    indice: مَعَ الضَّمِيرِ «I» نَسْتَعْمِلُ «am».
+    explication: I am Sara = أَنَا سَارَة. مَعَ «I» دَائِمًا «am».
+  - id: en-b1-u1-05
+    difficulte: 2
+    enonce: '📐 Grammar: «I am Adam» = ? (I''m Adam / Im Adam / I Adam)'
+    reponses:
+    - I'm Adam
+    erreurs:
+      Im Adam: apostrophe oubliée
+      I Adam: verbe to be oublié
+    indice: الاِخْتِصَارُ يَحْتَاجُ إِلَى الفَاصِلَةِ العُلْوِيَّةِ (').
+    explication: 'I am = I''m: نَحْذِفُ «a» وَنَضَعُ مَكَانَهَا («'').'
+  - id: en-b1-u1-06
+    difficulte: 2
+    enonce: '📐 Grammar: My name ___ Omar. (is / am / are)'
+    reponses:
+    - is
+    erreurs:
+      am: accord de to be
+      are: accord de to be
+    indice: «My name» = «it»، وَمَعَ «it» نَسْتَعْمِلُ «is».
+    explication: My name is Omar = اِسْمِي عُمَر. نَقُولُ «is» لِأَنَّ «my name» مُفْرَدٌ.
+  - id: en-b1-u1-07
+    difficulte: 2
+    enonce: '💬 Functions: A: «Nice to meet you.» B: ? (Nice to meet you too. / Goodbye! / I''m fine.)'
+    reponses:
+    - Nice to meet you too.
+    erreurs: {}
+    indice: نَرُدُّ عَلَى «تَشَرَّفْنَا» بِـ «وَأَنَا أَيْضًا».
+    explication: 'الجَوَابُ: Nice to meet you too = وَأَنَا أَيْضًا تَشَرَّفْتُ.'
+  - id: en-b1-u1-08
+    difficulte: 2
+    enonce: '🔊 Pronunciation: [[🎧 E]] Which letter do you hear? (E / I / A)'
+    reponses:
+    - E
+    erreurs:
+      I: confusion E / I
+    indice: حَرْفُ «E» يُنْطَقُ «إِي».
+    explication: 'سَمِعْتَ «إِي»: هُوَ الحَرْفُ E. وَحَرْفُ I يُنْطَقُ «آي»، وَحَرْفُ A يُنْطَقُ «إِيْ».'
+  - id: en-b1-u1-09
+    difficulte: 2
+    enonce: '🎧 Listening: [[🎧 Hello! My name is Karim. K A R I M.]] What''s his name? (Karim / Kamal / Kenza)'
+    reponses:
+    - Karim
+    erreurs: {}
+    indice: 'اِسْمَعْ مَرَّةً أُخْرَى: يَتَهَجَّى الاِسْمَ حَرْفًا حَرْفًا.'
+    explication: 'قَالَ: My name is Karim، وَتَهَجَّاهُ: K A R I M.'
+  - id: en-b1-u1-10
+    difficulte: 2
+    enonce: '📖 Reading: «Hi! I''m Nora. I''m a student. Nice to meet you!» Nora is a ___ . (student / teacher / doctor)'
+    reponses:
+    - student
+    erreurs: {}
+    indice: اِقْرَأِ الجُمْلَةَ الثَّانِيَةَ.
+    explication: 'فِي النَّصِّ: I''m a student = أَنَا تِلْمِيذَةٌ.'
+  - id: en-b1-u1-11
+    difficulte: 2
+    enonce: '✍️ Writing: put the words in order: name / is / my / Lina'
+    reponses:
+    - My name is Lina
+    erreurs:
+      Name my is Lina: ordre des mots
+    indice: اِبْدَأْ بِـ «My».
+    explication: 'الجُمْلَةُ: My name is Lina. = اِسْمِي لِينَا. تَبْدَأُ بِحَرْفٍ كَبِيرٍ.'
+  - id: en-b1-u1-12
+    difficulte: 3
+    enonce: '✍️ Writing: write in English: «أَنَا بِخَيْرٍ، شُكْرًا.»'
+    reponses:
+    - I'm fine, thank you
+    - I am fine, thank you
+    - I'm fine thanks
+    - I'm fine, thanks
+    erreurs: {}
+    indice: I'm fine = أَنَا بِخَيْرٍ.
+    explication: 'الجَوَابُ: I''m fine, thank you.'
+  - id: en-b1-u1-13
+    difficulte: 1
+    enonce: '🎤 Speaking: say «Hello! My name is Sara.»'
+    reponses:
+    - Hello! My name is Sara.
+    erreurs: {}
+    indice: اِضْغَطْ عَلَى الميكروفون ثُمَّ قُلِ الجُمْلَةَ بِبُطْءٍ.
+    explication: 'قُلْ: Hello! My name is Sara. اِسْمَعْهَا أَوَّلًا بِزِرِّ 🔊 ثُمَّ كَرِّرْهَا.'
+    tolerance: 0.75
+- notion: 'Beginning 1 · Unit 2: Where are you from?'
+  exercices:
+  - id: en-b1-u2-01
+    difficulte: 1
+    enonce: '📖 Vocabulary: Morocco → ? (Moroccan / Morocco / Moroccian)'
+    reponses:
+    - Moroccan
+    erreurs:
+      Moroccian: orthographe de la nationalité
+    indice: الجِنْسِيَّةُ تَنْتَهِي هُنَا بِـ «-an».
+    explication: Morocco (المَغْرِبُ) ← Moroccan (مَغْرِبِيٌّ).
+  - id: en-b1-u2-02
+    difficulte: 2
+    enonce: '📖 Vocabulary: Spain → ? (Spanish / Spainish / Spaniard)'
+    reponses:
+    - Spanish
+    erreurs:
+      Spainish: orthographe de la nationalité
+    indice: اِسْمُ اللُّغَةِ وَالجِنْسِيَّةِ وَاحِدٌ هُنَا.
+    explication: Spain (إِسْبَانْيَا) ← Spanish (إِسْبَانِيٌّ).
+  - id: en-b1-u2-03
+    difficulte: 2
+    enonce: '📖 Vocabulary: China → ? (Chinese / Chinan / Chinish)'
+    reponses:
+    - Chinese
+    erreurs: {}
+    indice: تَنْتَهِي بِـ «-ese».
+    explication: China (الصِّينُ) ← Chinese (صِينِيٌّ).
+  - id: en-b1-u2-04
+    difficulte: 1
+    enonce: '📐 Grammar: She ___ from Egypt. (is / am / are)'
+    reponses:
+    - is
+    erreurs:
+      are: accord de to be
+      am: accord de to be
+    indice: مَعَ «he» وَ«she» وَ«it» نَسْتَعْمِلُ «is».
+    explication: She is from Egypt = هِيَ مِنْ مِصْرَ.
+  - id: en-b1-u2-05
+    difficulte: 1
+    enonce: '📐 Grammar: We ___ Moroccan. (are / is / am)'
+    reponses:
+    - are
+    erreurs:
+      is: accord de to be
+    indice: مَعَ «we» وَ«you» وَ«they» نَسْتَعْمِلُ «are».
+    explication: We are Moroccan = نَحْنُ مَغَارِبَةٌ.
+  - id: en-b1-u2-06
+    difficulte: 2
+    enonce: '📐 Grammar: «They are» = ? (They''re / Their / There)'
+    reponses:
+    - They're
+    erreurs:
+      Their: confusion they're / their
+      There: confusion they're / there
+    indice: 'الاِخْتِصَارُ: نَحْذِفُ «a» مِنْ «are».'
+    explication: They are = They're. أَمَّا «their» فَمَعْنَاهَا «ـهُمْ»، وَ«there» مَعْنَاهَا «هُنَاكَ».
+  - id: en-b1-u2-07
+    difficulte: 2
+    enonce: '💬 Functions: A: «Where are you from?» B: ? (I''m from Morocco. / I''m fine. / I''m twenty.)'
+    reponses:
+    - I'm from Morocco.
+    erreurs: {}
+    indice: '«Where» = أَيْنَ: السُّؤَالُ عَنِ البَلَدِ.'
+    explication: 'Where are you from? = مِنْ أَيْنَ أَنْتَ؟ الجَوَابُ: I''m from Morocco.'
+  - id: en-b1-u2-08
+    difficulte: 3
+    enonce: '🔊 Pronunciation: [[🎧 Morocco]] Where is the stress? (Mo-ROC-co / MO-roc-co / mo-roc-CO)'
+    reponses:
+    - Mo-ROC-co
+    erreurs: {}
+    indice: 'اِسْمَعْ: أَيُّ مَقْطَعٍ أَقْوَى؟'
+    explication: 'نَقُولُ Mo-ROC-co: الضَّغْطُ عَلَى المَقْطَعِ الثَّانِي.'
+  - id: en-b1-u2-09
+    difficulte: 2
+    enonce: '🎧 Listening: [[🎧 Hi, I''m Pedro. I''m from Spain. I''m Spanish.]] Where is Pedro from? (Spain / France / Egypt)'
+    reponses:
+    - Spain
+    erreurs: {}
+    indice: اِسْمَعِ الجُمْلَةَ الثَّانِيَةَ.
+    explication: 'قَالَ: I''m from Spain. I''m Spanish.'
+  - id: en-b1-u2-10
+    difficulte: 2
+    enonce: '📖 Reading: «This is Mei. She''s from China. She''s Chinese. She''s a student.» Mei is ___ . (Chinese / Egyptian / American)'
+    reponses:
+    - Chinese
+    erreurs: {}
+    indice: اِقْرَأِ الجُمْلَةَ الثَّالِثَةَ.
+    explication: 'فِي النَّصِّ: She''s Chinese = هِيَ صِينِيَّةٌ.'
+  - id: en-b1-u2-11
+    difficulte: 2
+    enonce: '✍️ Writing: put the words in order: from / he / is / Egypt'
+    reponses:
+    - He is from Egypt
+    erreurs: {}
+    indice: اِبْدَأْ بِالضَّمِيرِ.
+    explication: 'الجُمْلَةُ: He is from Egypt. = هُوَ مِنْ مِصْرَ.'
+  - id: en-b1-u2-12
+    difficulte: 3
+    enonce: '✍️ Writing: write in English: «أَنَا مِنَ المَغْرِبِ.»'
+    reponses:
+    - I'm from Morocco
+    - I am from Morocco
+    erreurs: {}
+    indice: أَنَا = I'm، مِنْ = from.
+    explication: 'الجَوَابُ: I''m from Morocco. (Morocco بِحَرْفٍ كَبِيرٍ)'
+  - id: en-b1-u2-13
+    difficulte: 2
+    enonce: '🎤 Speaking: say «I''m from Morocco. I''m Moroccan.»'
+    reponses:
+    - I'm from Morocco. I'm Moroccan.
+    erreurs: {}
+    indice: قُلِ الجُمْلَتَيْنِ بِبُطْءٍ.
+    explication: 'قُلْ: I''m from Morocco. I''m Moroccan. اِسْمَعْهَا أَوَّلًا بِزِرِّ 🔊.'
+    tolerance: 0.75
+- notion: 'Beginning 1 · Unit 3: Numbers and age'
+  exercices:
+  - id: en-b1-u3-01
+    difficulte: 1
+    enonce: '📖 Vocabulary: 7 = ? (seven / six / eleven)'
+    reponses:
+    - seven
+    erreurs: {}
+    indice: 7 = سَبْعَةٌ.
+    explication: 7 = seven.
+  - id: en-b1-u3-02
+    difficulte: 1
+    enonce: '📖 Vocabulary: 12 = ? (twelve / twenty / two)'
+    reponses:
+    - twelve
+    erreurs:
+      twenty: confusion 12 / 20
+    indice: 12 = اِثْنَا عَشَرَ.
+    explication: 12 = twelve، وَ 20 = twenty.
+  - id: en-b1-u3-03
+    difficulte: 2
+    enonce: '📖 Vocabulary: 40 = ? (forty / fourty / fourteen)'
+    reponses:
+    - forty
+    erreurs:
+      fourty: orthographe de forty
+      fourteen: confusion 14 / 40
+    indice: 'اِنْتَبِهْ: تُكْتَبُ بِدُونِ «u».'
+    explication: 40 = forty (بِدُونِ u)، وَ 14 = fourteen.
+  - id: en-b1-u3-04
+    difficulte: 2
+    enonce: '📖 Vocabulary: write 25 in letters.'
+    reponses:
+    - twenty-five
+    - twenty five
+    erreurs: {}
+    indice: 20 = twenty، 5 = five.
+    explication: '25 = twenty-five: نَكْتُبُ العَشَرَاتِ ثُمَّ الآحَادَ بَيْنَهُمَا خَطٌّ صَغِيرٌ.'
+  - id: en-b1-u3-05
+    difficulte: 1
+    enonce: '📐 Grammar: How old ___ you? (are / is / have)'
+    reponses:
+    - are
+    erreurs:
+      have: âge avec have (calque du français)
+    indice: نَسْأَلُ عَنِ العُمُرِ بِالفِعْلِ «to be».
+    explication: How old are you? = كَمْ عُمُرُكَ؟
+  - id: en-b1-u3-06
+    difficulte: 2
+    enonce: '📐 Grammar: How old is your sister? (She''s ten. / She has ten. / She ten.)'
+    reponses:
+    - She's ten.
+    erreurs:
+      She has ten.: âge avec have (calque du français)
+      She ten.: verbe to be oublié
+    indice: بِالإِنْجْلِيزِيَّةِ نَقُولُ العُمُرَ بِـ «is» لَا بِـ «has».
+    explication: She's ten = عُمُرُهَا عَشْرُ سَنَوَاتٍ. لَا نَقُولُ «She has ten».
+  - id: en-b1-u3-07
+    difficulte: 2
+    enonce: '💬 Functions: A: «What''s your phone number?» B: ? (It''s 0661 23 45 78. / I''m sixteen. / I''m from Rabat.)'
+    reponses:
+    - It's 0661 23 45 78.
+    erreurs: {}
+    indice: «phone number» = رَقْمُ الهَاتِفِ.
+    explication: What's your phone number? = مَا رَقْمُ هَاتِفِكَ؟
+  - id: en-b1-u3-08
+    difficulte: 2
+    enonce: '🔊 Pronunciation: [[🎧 thirteen]] Which number do you hear? (13 / 30)'
+    reponses:
+    - '13'
+    erreurs:
+      '30': confusion -teen / -ty
+    indice: 'فِي 13 الضَّغْطُ عَلَى آخِرِ الكَلِمَةِ: thir-TEEN.'
+    explication: سَمِعْتَ thir-TEEN = 13. أَمَّا 30 فَهِيَ THIR-ty.
+  - id: en-b1-u3-09
+    difficulte: 3
+    enonce: '🔊 Pronunciation: [[🎧 fifty]] Which number do you hear? (50 / 15)'
+    reponses:
+    - '50'
+    erreurs:
+      '15': confusion -teen / -ty
+    indice: 'فِي 50 الضَّغْطُ عَلَى أَوَّلِ الكَلِمَةِ: FIF-ty.'
+    explication: سَمِعْتَ FIF-ty = 50. أَمَّا 15 فَهِيَ fif-TEEN.
+  - id: en-b1-u3-10
+    difficulte: 2
+    enonce: '🎧 Listening: [[🎧 This is my brother Sami. He''s eighteen.]] How old is Sami? (18 / 80 / 8)'
+    reponses:
+    - '18'
+    erreurs: {}
+    indice: اِسْمَعْ آخِرَ الجُمْلَةِ.
+    explication: 'قَالَ: He''s eighteen = 18.'
+  - id: en-b1-u3-11
+    difficulte: 2
+    enonce: '📖 Reading: «My name is Hamid. I''m thirty-two. My son is nine.» How old is Hamid? (32 / 23 / 9)'
+    reponses:
+    - '32'
+    erreurs: {}
+    indice: اِقْرَأِ الجُمْلَةَ الثَّانِيَةَ.
+    explication: 'فِي النَّصِّ: I''m thirty-two = 32.'
+  - id: en-b1-u3-12
+    difficulte: 3
+    enonce: '✍️ Writing: write in English: «عُمُرِي خَمْسَ عَشْرَةَ سَنَةً.»'
+    reponses:
+    - I'm fifteen
+    - I am fifteen
+    - I'm fifteen years old
+    - I am fifteen years old
+    erreurs:
+      I have fifteen: âge avec have (calque du français)
+      I have fifteen years: âge avec have (calque du français)
+    indice: عُمُرِي = I'm …
+    explication: 'الجَوَابُ: I''m fifteen. (أَوْ I''m fifteen years old.)'
+  - id: en-b1-u3-13
+    difficulte: 2
+    enonce: '🎤 Speaking: say «I''m fifteen years old.»'
+    reponses:
+    - I'm fifteen years old.
+    erreurs: {}
+    indice: قُلِ الجُمْلَةَ بِبُطْءٍ.
+    explication: 'قُلْ: I''m fifteen years old.'
+    tolerance: 0.75
+- notion: 'Beginning 1 · Unit 4: Are you a student?'
+  exercices:
+  - id: en-b1-u4-01
+    difficulte: 1
+    enonce: '📐 Grammar: I ___ a teacher. I''m a student. (am not / not am / isn''t)'
+    reponses:
+    - am not
+    erreurs:
+      not am: place de not
+    indice: «not» يَأْتِي بَعْدَ «am».
+    explication: I am not a teacher = لَسْتُ أُسْتَاذًا.
+  - id: en-b1-u4-02
+    difficulte: 1
+    enonce: '📐 Grammar: He ___ from France. (isn''t / aren''t / not)'
+    reponses:
+    - isn't
+    erreurs:
+      aren't: accord de to be
+    indice: مَعَ «he» نَفْيُ «is» هُوَ «isn't».
+    explication: He isn't from France = لَيْسَ مِنْ فَرَنْسَا.
+  - id: en-b1-u4-03
+    difficulte: 1
+    enonce: '📖 Vocabulary: «at home» = ? (فِي البَيْتِ / فِي المَدْرَسَةِ / فِي العَمَلِ)'
+    reponses:
+    - فِي البَيْتِ
+    erreurs:
+      فِي المَدْرَسَةِ: vocabulaire des lieux
+    indice: home = البَيْتُ.
+    explication: at home = فِي البَيْتِ، at school = فِي المَدْرَسَةِ، at work = فِي العَمَلِ.
+  - id: en-b1-u4-04
+    difficulte: 2
+    enonce: '📐 Grammar: make a question: «You are Moroccan.» (Are you Moroccan? / You are Moroccan? / Is you Moroccan?)'
+    reponses:
+    - Are you Moroccan?
+    erreurs:
+      You are Moroccan?: question sans inversion
+      Is you Moroccan?: accord de to be
+    indice: فِي السُّؤَالِ يَأْتِي الفِعْلُ قَبْلَ الضَّمِيرِ.
+    explication: You are … ← Are you …?
+  - id: en-b1-u4-05
+    difficulte: 2
+    enonce: '📐 Grammar: «Is she a doctor?» — «Yes, ___ .» (she is / she''s / is she)'
+    reponses:
+    - she is
+    erreurs:
+      she's: contraction dans la réponse courte
+    indice: فِي الجَوَابِ القَصِيرِ بِـ «Yes» لَا نَخْتَصِرُ.
+    explication: Yes, she is. (لَا نَقُولُ Yes, she's.)
+    contractions_exactes: true
+  - id: en-b1-u4-06
+    difficulte: 2
+    enonce: '📐 Grammar: «Are you from Egypt?» — «No, ___ .» (I''m not / I amn''t / I not)'
+    reponses:
+    - I'm not
+    erreurs:
+      I amn't: forme inexistante
+    indice: نَفْيُ «I am» هُوَ «I'm not».
+    explication: No, I'm not. (لَا تُوجَدُ «amn't» بِالإِنْجْلِيزِيَّةِ.)
+  - id: en-b1-u4-07
+    difficulte: 3
+    enonce: '📐 Grammar: «Are they students?» — «Yes, ___ .» (they are / they''re / are they)'
+    reponses:
+    - they are
+    erreurs:
+      they're: contraction dans la réponse courte
+    indice: 'الجَوَابُ القَصِيرُ: Yes + الضَّمِيرُ + الفِعْلُ.'
+    explication: Yes, they are.
+    contractions_exactes: true
+  - id: en-b1-u4-08
+    difficulte: 2
+    enonce: '💬 Functions: A: «Are you Mr Alami?» B: «No, I''m not. I''m Mr Bennani.» A: ? (Sorry! / Thank you! / Goodbye!)'
+    reponses:
+    - Sorry!
+    erreurs: {}
+    indice: 'أَخْطَأَ فِي الاِسْمِ: مَاذَا يَقُولُ؟'
+    explication: 'عِنْدَمَا نُخْطِئُ نَقُولُ: Sorry! = عَفْوًا!'
+  - id: en-b1-u4-09
+    difficulte: 3
+    enonce: '🔊 Pronunciation: [[🎧 Are you a student?]] At the end, the voice goes… (up / down)'
+    reponses:
+    - up
+    erreurs: {}
+    indice: سُؤَالٌ جَوَابُهُ «Yes» أَوْ «No».
+    explication: فِي سُؤَالِ «Yes / No» يَرْتَفِعُ الصَّوْتُ فِي آخِرِ الجُمْلَةِ ↗.
+  - id: en-b1-u4-10
+    difficulte: 2
+    enonce: '🎧 Listening: [[🎧 Is Leila a teacher? No, she isn''t. She''s a nurse.]] Leila is a ___ . (nurse / teacher / student)'
+    reponses:
+    - nurse
+    erreurs: {}
+    indice: اِسْمَعِ الجُمْلَةَ الأَخِيرَةَ.
+    explication: No, she isn't. She's a nurse = لَيْسَتْ أُسْتَاذَةً، هِيَ مُمَرِّضَةٌ.
+  - id: en-b1-u4-11
+    difficulte: 2
+    enonce: '📖 Reading: «Tom isn''t English. He''s American. He isn''t a student. He''s a teacher.» Is Tom English? (No, he isn''t. / Yes, he
+      is.)'
+    reponses:
+    - No, he isn't.
+    erreurs: {}
+    indice: اِقْرَأِ الجُمْلَةَ الأُولَى.
+    explication: 'فِي النَّصِّ: Tom isn''t English = لَيْسَ إِنْجْلِيزِيًّا.'
+  - id: en-b1-u4-12
+    difficulte: 3
+    enonce: '✍️ Writing: make it negative: «She is French.»'
+    reponses:
+    - She isn't French
+    - She is not French
+    - She's not French
+    erreurs: {}
+    indice: أَضِفْ «not» بَعْدَ «is».
+    explication: She isn't French. (أَوْ She is not French.)
+  - id: en-b1-u4-13
+    difficulte: 2
+    enonce: '🎤 Speaking: say «No, I''m not. I''m a student.»'
+    reponses:
+    - No, I'm not. I'm a student.
+    erreurs: {}
+    indice: قُلِ الجُمْلَتَيْنِ بِبُطْءٍ.
+    explication: 'قُلْ: No, I''m not. I''m a student.'
+    tolerance: 0.75
+- notion: 'Beginning 1 · Unit 5: Jobs'
+  exercices:
+  - id: en-b1-u5-01
+    difficulte: 1
+    enonce: '📖 Vocabulary: طَبِيبٌ = ? (doctor / driver / teacher)'
+    reponses:
+    - doctor
+    erreurs: {}
+    indice: يَعْمَلُ فِي المُسْتَشْفَى.
+    explication: doctor = طَبِيبٌ.
+  - id: en-b1-u5-02
+    difficulte: 1
+    enonce: '📖 Vocabulary: «engineer» = ? (مُهَنْدِسٌ / مُمَرِّضٌ / فَلَّاحٌ)'
+    reponses:
+    - مُهَنْدِسٌ
+    erreurs: {}
+    indice: يَبْنِي الجُسُورَ وَالآلَاتِ.
+    explication: engineer = مُهَنْدِسٌ.
+  - id: en-b1-u5-03
+    difficulte: 2
+    enonce: '📖 Vocabulary: سَائِقٌ = ? (driver / farmer / nurse)'
+    reponses:
+    - driver
+    erreurs: {}
+    indice: يَسُوقُ السَّيَّارَةَ أَوِ الحَافِلَةَ.
+    explication: driver = سَائِقٌ.
+  - id: en-b1-u5-04
+    difficulte: 1
+    enonce: '📐 Grammar: He''s ___ engineer. (an / a / -)'
+    reponses:
+    - an
+    erreurs:
+      a: a / an
+    indice: «engineer» تَبْدَأُ بِصَوْتِ حَرْفٍ صَائِتٍ (e).
+    explication: 'an engineer: قَبْلَ a, e, i, o, u نَضَعُ «an».'
+  - id: en-b1-u5-05
+    difficulte: 1
+    enonce: '📐 Grammar: She''s ___ nurse. (a / an / -)'
+    reponses:
+    - a
+    erreurs:
+      an: a / an
+      '-': article oublié
+    indice: «nurse» تَبْدَأُ بِصَوْتٍ سَاكِنٍ (n).
+    explication: 'a nurse: قَبْلَ الصَّوْتِ السَّاكِنِ نَضَعُ «a».'
+  - id: en-b1-u5-06
+    difficulte: 2
+    enonce: '📐 Grammar: I''m ___ artist. (an / a / -)'
+    reponses:
+    - an
+    erreurs:
+      a: a / an
+    indice: «artist» تَبْدَأُ بِـ «a».
+    explication: an artist = فَنَّانٌ.
+  - id: en-b1-u5-07
+    difficulte: 3
+    enonce: '📐 Grammar: He''s a doctor. → They''re ___ . (doctors / a doctors / doctor)'
+    reponses:
+    - doctors
+    erreurs:
+      a doctors: article au pluriel
+      doctor: pluriel oublié
+    indice: 'فِي الجَمْعِ: بِدُونِ «a»، وَنَزِيدُ «s».'
+    explication: They're doctors. (لَا نَقُولُ a doctors)
+  - id: en-b1-u5-08
+    difficulte: 2
+    enonce: '💬 Functions: A: «What do you do?» B: ? (I''m a teacher. / I''m fine. / I''m from Fez.)'
+    reponses:
+    - I'm a teacher.
+    erreurs: {}
+    indice: «What do you do?» سُؤَالٌ عَنِ العَمَلِ.
+    explication: 'What do you do? = مَا عَمَلُكَ؟ الجَوَابُ: I''m a teacher.'
+  - id: en-b1-u5-09
+    difficulte: 2
+    enonce: '🔊 Pronunciation: [[🎧 an engineer]] How many words do you hear? (2 / 1 / 3)'
+    reponses:
+    - '2'
+    erreurs: {}
+    indice: 'نَصِلُ «an» بِالكَلِمَةِ الَّتِي بَعْدَهَا: an_engineer.'
+    explication: 'سَمِعْتَ كَلِمَتَيْنِ مَوْصُولَتَيْنِ: an + engineer.'
+  - id: en-b1-u5-10
+    difficulte: 2
+    enonce: '🎧 Listening: [[🎧 This is my mother. She''s a doctor. She works in a hospital.]] Where does she work? (in a hospital / in a school
+      / on a farm)'
+    reponses:
+    - in a hospital
+    erreurs: {}
+    indice: اِسْمَعِ الجُمْلَةَ الأَخِيرَةَ.
+    explication: She works in a hospital = تَعْمَلُ فِي مُسْتَشْفًى.
+  - id: en-b1-u5-11
+    difficulte: 2
+    enonce: '📖 Reading: «Karim is a farmer. His wife, Amina, is a teacher.» Amina is ___ . (a teacher / a farmer / a driver)'
+    reponses:
+    - a teacher
+    erreurs: {}
+    indice: اِقْرَأِ الجُمْلَةَ الثَّانِيَةَ.
+    explication: 'فِي النَّصِّ: Amina is a teacher.'
+  - id: en-b1-u5-12
+    difficulte: 3
+    enonce: '✍️ Writing: write in English: «هِيَ مُهَنْدِسَةٌ.»'
+    reponses:
+    - She's an engineer
+    - She is an engineer
+    erreurs:
+      She's a engineer: a / an
+      She is a engineer: a / an
+      She's engineer: article oublié
+      She is engineer: article oublié
+    indice: هِيَ = She's، وَلَا تَنْسَ «an».
+    explication: 'الجَوَابُ: She''s an engineer.'
+  - id: en-b1-u5-13
+    difficulte: 2
+    enonce: '🎤 Speaking: say «I''m a student. My father is an engineer.»'
+    reponses:
+    - I'm a student. My father is an engineer.
+    erreurs: {}
+    indice: قُلِ الجُمْلَتَيْنِ بِبُطْءٍ.
+    explication: 'قُلْ: I''m a student. My father is an engineer.'
+    tolerance: 0.75
+- notion: 'Beginning 1 · Unit 6: My family'
+  exercices:
+  - id: en-b1-u6-01
+    difficulte: 1
+    enonce: '📖 Vocabulary: أُخْتٌ = ? (sister / brother / mother)'
+    reponses:
+    - sister
+    erreurs:
+      brother: confusion frère / sœur
+    indice: بِنْتُ أَبِيكَ وَأُمِّكَ.
+    explication: sister = أُخْتٌ، brother = أَخٌ.
+  - id: en-b1-u6-02
+    difficulte: 1
+    enonce: '📖 Vocabulary: «grandfather» = ? (جَدٌّ / عَمٌّ / أَبٌ)'
+    reponses:
+    - جَدٌّ
+    erreurs: {}
+    indice: grand + father.
+    explication: grandfather = جَدٌّ.
+  - id: en-b1-u6-03
+    difficulte: 2
+    enonce: '📖 Vocabulary: my mother''s sister is my ___ . (aunt / uncle / cousin)'
+    reponses:
+    - aunt
+    erreurs:
+      uncle: confusion oncle / tante
+    indice: أُخْتُ أُمِّكَ هِيَ خَالَتُكَ.
+    explication: aunt = عَمَّةٌ أَوْ خَالَةٌ، uncle = عَمٌّ أَوْ خَالٌ.
+  - id: en-b1-u6-04
+    difficulte: 1
+    enonce: '📐 Grammar: I have a brother. ___ name is Ali. (His / Her / My)'
+    reponses:
+    - His
+    erreurs:
+      Her: his / her
+    indice: 'الأَخُ مُذَكَّرٌ: اِسْمُهُ.'
+    explication: His name = اِسْمُهُ (لِلْمُذَكَّرِ).
+  - id: en-b1-u6-05
+    difficulte: 1
+    enonce: '📐 Grammar: This is Nadia. ___ brother is a driver. (Her / His / Their)'
+    reponses:
+    - Her
+    erreurs:
+      His: his / her
+    indice: 'صَاحِبَةُ الأَخِ هِيَ نَادِيَة: مُؤَنَّثٌ.'
+    explication: Her brother = أَخُوهَا. نَنْظُرُ إِلَى صَاحِبِ الشَّيْءِ لَا إِلَى الشَّيْءِ.
+  - id: en-b1-u6-06
+    difficulte: 2
+    enonce: '📐 Grammar: We live in Rabat. ___ house is big. (Our / We / Their)'
+    reponses:
+    - Our
+    erreurs:
+      We: pronom au lieu du possessif
+    indice: we ← our.
+    explication: Our house = بَيْتُنَا.
+  - id: en-b1-u6-07
+    difficulte: 3
+    enonce: '📐 Grammar: They are students. ___ teacher is American. (Their / They / There)'
+    reponses:
+    - Their
+    erreurs:
+      There: confusion their / there
+      They: pronom au lieu du possessif
+    indice: they ← their.
+    explication: Their teacher = أُسْتَاذُهُمْ. وَ «there» = هُنَاكَ.
+  - id: en-b1-u6-08
+    difficulte: 2
+    enonce: '💬 Functions: A: «What''s your surname?» B: ? (Bennani. / Karim. / Casablanca.)'
+    reponses:
+    - Bennani.
+    erreurs: {}
+    indice: «surname» = اسْمُ العَائِلَةِ.
+    explication: surname = اسْمُ العَائِلَةِ (Bennani)، وَ first name = الاِسْمُ الشَّخْصِيُّ (Karim).
+  - id: en-b1-u6-09
+    difficulte: 2
+    enonce: '🔊 Pronunciation: [[🎧 mother]] The sound «th» in «mother» is like… (الذَّالِ / الثَّاءِ / التَّاءِ)'
+    reponses:
+    - الذَّالِ
+    erreurs: {}
+    indice: 'اِسْمَعْ: mo-ther.'
+    explication: فِي mother وَ father وَ brother صَوْتُ «th» قَرِيبٌ مِنَ الذَّالِ.
+  - id: en-b1-u6-10
+    difficulte: 2
+    enonce: '🎧 Listening: [[🎧 I''m Salma. My father is a teacher and my mother is a nurse. I have two brothers.]] How many brothers has Salma
+      got? (two / three / one)'
+    reponses:
+    - two
+    erreurs: {}
+    indice: اِسْمَعِ الجُمْلَةَ الأَخِيرَةَ.
+    explication: I have two brothers = عِنْدِي أَخَوَانِ.
+  - id: en-b1-u6-11
+    difficulte: 3
+    enonce: '📖 Reading: «This is Youssef. His wife is Rania. Their daughter is six.» Who is Rania? (Youssef''s wife / Youssef''s sister / Youssef''s
+      daughter)'
+    reponses:
+    - Youssef's wife
+    erreurs: {}
+    indice: His wife = زَوْجَتُهُ.
+    explication: 'فِي النَّصِّ: His wife is Rania = زَوْجَتُهُ رَانْيَا.'
+  - id: en-b1-u6-12
+    difficulte: 3
+    enonce: '✍️ Writing: write in English: «اِسْمُ أُمِّي فَاطِمَة.»'
+    reponses:
+    - My mother's name is Fatima
+    - My mother's name is Fatema
+    erreurs: {}
+    indice: اِسْمُ أُمِّي = My mother's name.
+    explication: 'الجَوَابُ: My mother''s name is Fatima. (الـ ''s تَعْنِي المِلْكِيَّةَ)'
+  - id: en-b1-u6-13
+    difficulte: 2
+    enonce: '🎤 Speaking: say «This is my sister. Her name is Lina.»'
+    reponses:
+    - This is my sister. Her name is Lina.
+    erreurs: {}
+    indice: قُلِ الجُمْلَتَيْنِ بِبُطْءٍ.
+    explication: 'قُلْ: This is my sister. Her name is Lina.'
+    tolerance: 0.75
