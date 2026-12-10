@@ -164,6 +164,8 @@ def normaliser_anglais(texte: str, contractions: bool = True) -> str:
     """Forme comparable d'une réponse en anglais : minuscules, sans ponctuation, contractions développées,
     nombres en lettres (« I'm 13. » = « I am thirteen »)."""
     texte = texte.lower().replace("’", "'").replace("‘", "'").replace("can not", "cannot")
+    # Numéros de téléphone (« 0612 55 80 14 ») : chiffre par chiffre, avec ou sans espaces.
+    texte = re.sub(r"\d[\d ]{3,}\d", lambda m: " " + " ".join(_UNITES[int(c)] for c in m.group() if c.isdigit()) + " ", texte)
     texte = re.sub(r"\d{1,3}", lambda m: " " + _en_lettres(int(m.group())) + " ", texte)
     texte = _TASHKEEL.sub("", texte)  # choix écrits en arabe (traductions) : comparés sans voyelles
     mots = re.findall(r"[a-z]+(?:'[a-z]+)?|[\u0621-\u064A]+", texte.replace("-", " "))

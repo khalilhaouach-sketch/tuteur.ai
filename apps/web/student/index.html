@@ -465,7 +465,10 @@ function accueil(eleve) {
     accueil(await api("/eleve/moi"));
   }, "erreur-accueil");
   $("invite-positionnement").hidden = true;
-  $("test-positionnement").hidden = positionne || anglais;   // facultatif : pour savoir où il en est
+  // Arabe : facultatif, pour savoir où il en est. Anglais : test de placement du Centre américain, toujours proposé.
+  $("test-positionnement").hidden = positionne && !anglais;
+  $("test-positionnement").textContent = anglais ? "🧭 Placement test" : "Faire le test";
+  $("test-positionnement").className = anglais ? "secondaire" : "";
   $("commencer").hidden = false;
   $("test-passage").hidden = !positionne || palierActuel >= DERNIER_PALIER;
   // Nombre d'exercices : celui réglé par le parent est proposé, l'enfant peut en choisir un autre.
@@ -517,7 +520,8 @@ async function demarrer() {
 // --- Tests de positionnement et de passage (corrigés automatiquement) ---
 let testId = null;
 function poserQuestion(q) {
-  $("test-progression").textContent = `Palier ${q.palier} · ${q.titre_palier} · question ${q.numero}`;
+  $("test-progression").textContent = q.placement ? `${q.titre_palier} · question ${q.numero}`
+    : `Palier ${q.palier} · ${q.titre_palier} · question ${q.numero}`;
   // Les choix s'affichent en boutons : on les retire de l'énoncé affiché.
   const enonce = q.choix.length ? q.enonce.replace(/\s*\([^()]*\/[^()]*\)\s*$/, "") : q.enonce;
   $("test-question").textContent = "";
@@ -563,7 +567,9 @@ $("test-envoyer").onclick = () => repondreTest($("test-texte").value);
 
 function finTest(res) {
   $("test-choix").innerHTML = ""; $("test-saisie").hidden = true;
-  $("test-question").textContent = res.statut === "a_confirmer"
+  $("test-question").textContent = res.niveau_estime
+    ? `Bravo ! 🎉 Ton niveau d'anglais : ${res.niveau_estime}. Ton parent va confirmer ton palier : ${res.titre_palier}.`
+    : res.statut === "a_confirmer"
     ? `Bravo ! 🎉 Ton parent va confirmer ton palier : ${res.titre_palier}.`
     : "Pas encore… Continue à t'entraîner avec le tuteur, tu pourras réessayer. 💪";
   $("test-progression").textContent = "Test terminé";

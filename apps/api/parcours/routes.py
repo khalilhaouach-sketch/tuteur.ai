@@ -89,6 +89,9 @@ def suivi(eleve_id: int, matiere: Matiere = "arabe", parent_id: int = Depends(pa
             continue
         numero = parcours.numero_de(t["palier_propose"], matiere)
         ligne = {k: t[k] for k in t.keys() if k != "etat"}
+        niveau = json.loads(t["etat"]).get("niveau_estime")  # placement d'anglais : niveau du Centre américain
+        if niveau:
+            ligne["niveau_estime"] = evaluation.titre_niveau(niveau)
         tests.append({**ligne, "palier_propose": numero, "matiere": matiere,
                       "titre_palier": parcours.palier(numero, matiere)["titre"] if numero else None})
     return {"palier": actuel, "paliers": paliers, "tests": tests[:10], "matiere": matiere}

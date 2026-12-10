@@ -1,5 +1,7 @@
 """Évalue la réponse de l'élève, classe l'erreur et enregistre la tentative."""
 
+import re
+
 from agent.tools._commun import (a_des_voyelles, comparer, comparer_anglais, exercice, normaliser,
                                  normaliser_anglais, notion_id, schema)
 from agent.db_utils import maintenant_iso
@@ -31,7 +33,12 @@ def evaluer(ex: dict, reponse: str) -> tuple[str, str | None]:
         tolerance = ex.get("tolerance", 1.0)  # exercices dits au micro : petites erreurs de reconnaissance admises
         contractions = not ex.get("contractions_exactes", False)
         if any(comparer_anglais(reponse, r, tolerance, contractions) for r in ex["reponses"]):
-            return "juste", None
+            if not ex.get("sensible_casse"):
+                return "juste", None
+            mots = lambda t: re.findall(r"[A-Za-z]+(?:'[A-Za-z]+)?", t.replace("’", "'"))  # noqa: E731
+            if any(mots(reponse) == mots(r) for r in ex["reponses"]):
+                return "juste", None
+            return "faux", "majuscules"  # « i am Lina », « JA-pa-nese » : les majuscules comptent ici
         r = normaliser_anglais(reponse, contractions)
         return "faux", next((t for cle, t in ex.get("erreurs", {}).items()
                              if normaliser_anglais(cle, contractions) == r),

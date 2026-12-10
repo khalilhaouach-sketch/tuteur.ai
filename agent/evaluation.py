@@ -4,12 +4,18 @@ Correction automatique avec les banques d'exercices, sans l'agent (rapide, gratu
 - Passage : un exercice par leçon du palier de l'élève ; réussi à partir de SEUIL_PASSAGE (80 %).
 - Positionnement : quelques questions par palier, en partant du premier ; on monte tant que
   l'élève réussit (au moins 2 sur 3), et on le place au premier palier qu'il ne réussit pas.
+- Placement en anglais : test du Centre américain (agent/tools/placement_anglais.yaml), 9 parties de
+  6 questions de Beginning 1 à Advanced 6 ; on monte tant que l'élève réussit une partie (5 sur 6) et son
+  niveau est estimé dans la première partie manquée (le second niveau de la partie avec 4 sur 6).
 Dans les deux cas, le résultat est proposé au parent, qui le confirme.
 """
 
 import json
 import random
 import sqlite3
+from pathlib import Path
+
+import yaml
 
 from agent import parcours
 from agent.db_utils import maintenant_iso
@@ -20,8 +26,34 @@ QUESTIONS_POSITIONNEMENT = 3
 REUSSITE_POSITIONNEMENT = 2
 
 
+# Test de placement d'anglais.
+PLACEMENT = yaml.safe_load((Path(__file__).parent / "tools" / "placement_anglais.yaml").read_text(encoding="utf-8"))[
+    "parties"]
+QUESTIONS_PLACEMENT = {q["id"]: {**q, "langue": "en"} for p in PLACEMENT for q in p["questions"]}
+NIVEAUX_ANGLAIS = [n for p in PLACEMENT for n in p["niveaux"]]  # Beginning 1 à Advanced 6, dans l'ordre
+REUSSITE_PLACEMENT = 5  # sur 6 pour passer à la partie suivante
+
+
 class TestImpossible(Exception):
     pass
+
+
+def _exercice(exercice_id: str) -> dict:
+    return QUESTIONS_PLACEMENT[exercice_id] if exercice_id in QUESTIONS_PLACEMENT else EXERCICES[exercice_id][1]
+
+
+def titre_niveau(niveau_id: str) -> str:
+    """« adults-intermediate-2 » → « Intermediate 2 »."""
+    return " ".join(niveau_id.split("-")[1:]).capitalize()
+
+
+def palier_pour_niveau(niveau_id: str) -> int:
+    """Palier proposé pour un niveau estimé : ce niveau s'il existe dans le parcours, sinon le plus haut palier
+    déjà écrit qui le précède (les niveaux suivants s'ajoutent peu à peu)."""
+    rang = NIVEAUX_ANGLAIS.index(niveau_id)
+    existants = [p["numero"] for p in parcours.paliers("anglais")
+                 if p["id"] in NIVEAUX_ANGLAIS and NIVEAUX_ANGLAIS.index(p["id"]) <= rang]
+    return max(existants, default=1)
 
 
 def _exercice_pour(notion: str, hasard: random.Random) -> str:
@@ -45,7 +77,7 @@ def question_publique(exercice_id: str) -> dict:
     """Ce que l'élève voit : l'énoncé et les choix, jamais le corrigé."""
     from agent.tools._commun import choix_de_l_enonce
 
-    _, ex = EXERCICES[exercice_id]
+    ex = _exercice(exercice_id)
     return {"enonce": ex["enonce"], "choix": choix_de_l_enonce(ex["enonce"])}
 
 
@@ -60,6 +92,9 @@ def commencer(db: sqlite3.Connection, eleve_id: int, type_test: str, graine: int
             raise TestImpossible("Tu es déjà au dernier palier du parcours.")
         etat = {"palier": palier_actuel, "questions": _questions_passage(palier_actuel, hasard, matiere),
                 "reponses": []}
+    elif type_test == "positionnement" and matiere == "anglais":
+        etat = {"placement": True, "partie": 0, "palier": palier_actuel or 1, "reponses": [], "debut_bloc": 0,
+                "questions": [q["id"] for q in PLACEMENT[0]["questions"]]}
     elif type_test == "positionnement":
         etat = {"palier": 1, "questions": _questions_positionnement(1, hasard, matiere), "reponses": [],
                 "reussis": [], "debut_bloc": 0}  # indice de la première question du palier en cours
@@ -91,6 +126,11 @@ def question_courante(test: sqlite3.Row) -> dict | None:
     if test["statut"] != "en_cours" or i >= len(etat["questions"]):
         return None
     matiere = etat.get("matiere", "arabe")
+    if etat.get("placement"):
+        partie = etat["partie"]
+        return {**question_publique(etat["questions"][i]), "numero": i + 1, "palier": partie + 1,
+                "titre_palier": f"Placement test · part {partie + 1}/{len(PLACEMENT)}", "placement": True,
+                "matiere": matiere}
     return {**question_publique(etat["questions"][i]), "numero": i + 1, "palier": etat["palier"],
             "titre_palier": parcours.palier(etat["palier"], matiere)["titre"], "matiere": matiere}
 
@@ -102,7 +142,7 @@ def repondre(db: sqlite3.Connection, test: sqlite3.Row, reponse: str) -> dict:
     i = len(etat["reponses"])
     if test["statut"] != "en_cours" or i >= len(etat["questions"]):
         raise TestImpossible("Ce test est terminé.")
-    _, ex = EXERCICES[etat["questions"][i]]
+    ex = _exercice(etat["questions"][i])
     verdict, _ = evaluer(ex, reponse.strip()[:500])
     if verdict == "a_vocaliser":
         return {"verdict": "a_vocaliser", "question": question_courante(test)}  # on redemande, sans compter
@@ -110,7 +150,18 @@ def repondre(db: sqlite3.Connection, test: sqlite3.Row, reponse: str) -> dict:
 
     statut, propose, score = "en_cours", None, None
     if len(etat["reponses"]) == len(etat["questions"]):
-        if test["type"] == "passage":
+        if etat.get("placement"):
+            justes = sum(r["juste"] for r in etat["reponses"][etat["debut_bloc"]:])
+            niveaux = PLACEMENT[etat["partie"]]["niveaux"]
+            if justes >= REUSSITE_PLACEMENT and etat["partie"] + 1 < len(PLACEMENT):
+                etat["partie"] += 1
+                etat["debut_bloc"] = len(etat["reponses"])
+                etat["questions"] += [q["id"] for q in PLACEMENT[etat["partie"]]["questions"]]
+            else:
+                etat["niveau_estime"] = niveaux[1] if justes >= REUSSITE_PLACEMENT - 1 else niveaux[0]
+                statut, propose = "a_confirmer", palier_pour_niveau(etat["niveau_estime"])
+                score = sum(r["juste"] for r in etat["reponses"]) / len(etat["reponses"])
+        elif test["type"] == "passage":
             score = sum(r["juste"] for r in etat["reponses"]) / len(etat["reponses"])
             if score >= parcours.SEUIL_PASSAGE:
                 statut, propose = "a_confirmer", etat["palier"] + 1
@@ -143,6 +194,8 @@ def repondre(db: sqlite3.Connection, test: sqlite3.Row, reponse: str) -> dict:
         resultat = {"statut": statut, "palier_propose": propose, "score": score,
                     "titre_palier": parcours.palier(propose, matiere)["titre"] if propose else None,
                     "matiere": matiere}
+        if etat.get("niveau_estime"):
+            resultat["niveau_estime"] = titre_niveau(etat["niveau_estime"])
     return {"verdict": verdict, "question": question_courante(test), "resultat": resultat}
 
 

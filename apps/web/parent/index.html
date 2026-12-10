@@ -231,12 +231,19 @@ async function detail(e) {
     const oui = el("button", {}, "Confirmer"), non = el("button", { class: "secondaire" }, "Refuser");
     oui.onclick = async () => { await api(`/eleves/${e.id}/tests/${t.id}/decision`, { accepte: true }); detail(e); };
     non.onclick = async () => { await api(`/eleves/${e.id}/tests/${t.id}/decision`, { accepte: false }); detail(e); };
+    const quoi = t.niveau_estime
+      ? `${e.prenom} a fait le test de placement d'anglais : niveau estimé ${t.niveau_estime} (${Math.round((t.score || 0) * 100)} % de bonnes réponses).`
+      : `${e.prenom} a réussi le test de passage d'anglais (${Math.round((t.score || 0) * 100)} %).`;
     zp.append(el("div", { class: "alerte", style: "border-color:var(--accent);background:var(--eleve)" },
-      el("strong", {}, `${e.prenom} a réussi le test de passage d'anglais (${Math.round((t.score || 0) * 100)} %).`), el("br"),
+      el("strong", {}, quoi), el("br"),
       el("span", {}, `Palier proposé : ${t.palier_propose} · ${t.titre_palier}`), el("br"),
       el("div", { class: "ligne", style: "justify-content:flex-start;margin-top:8px" }, oui, non)));
   }
   if (anglais.palier === null) zp.append(el("p", { class: "doux" }, "Pas encore commencé : l'enfant choisit « English » sur sa page."));
+  // Dernier niveau estimé par le test de placement (niveaux du Centre américain, même s'ils ne sont pas encore écrits).
+  const placement = anglais.tests.find((t) => t.niveau_estime && t.statut !== "a_confirmer");
+  if (placement) zp.append(el("p", { class: "doux" },
+    `Dernier test de placement (${(placement.fini_le || "").slice(0, 10)}) : niveau estimé ${placement.niveau_estime}.`));
   for (const p of anglais.paliers) {
     zp.append(el("div", { class: "ligne", style: `padding:4px 0;${p.etat === "actuel" ? "font-weight:700" : p.etat === "a_venir" ? "opacity:.6" : ""}` },
       el("span", {}, `${icones[p.etat]} ${p.numero}. ${p.titre}`),

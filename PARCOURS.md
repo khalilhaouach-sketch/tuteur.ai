@@ -125,8 +125,8 @@ Leçons : أسلوب التعجب، أسلوب المدح والذم، أسلو�
 
 # Parcours d'anglais (structure du Centre américain : Kids, Juniors, Adults)
 
-## Palier 1 : Beginning 1 — Hello! (the verb to be)
+## Palier 1 : Beginning 1 — Hello! (be, there is, present simple)
 
-Adults, Beginning 1 (A1) : saluer, se présenter, épeler, pays et nationalités, nombres, métiers, famille ; verbe to be, a/an, adjectifs possessifs.
+Adults, Beginning 1 (A1, environ 30 heures au Centre américain) : saluer, épeler, pays et nationalités, nombres et âge, téléphone et e-mail, métiers, famille, objets et couleurs, la maison, l'heure et les jours, la journée ; verbe to be (affirmation, négation, questions, réponses courtes), a/an, pluriels, adjectifs possessifs et 's, this/that/these/those, there is/there are, prépositions de lieu et de temps, présent simple (I, you, we, they).
 
-Leçons : Beginning 1 · Unit 1: Hello! ; Beginning 1 · Unit 2: Where are you from? ; Beginning 1 · Unit 3: Numbers and age ; Beginning 1 · Unit 4: Are you a student? ; Beginning 1 · Unit 5: Jobs ; Beginning 1 · Unit 6: My family.
+Leçons : Beginning 1 · Unit 1: Hello! Nice to meet you ; Beginning 1 · Unit 2: Where are you from? ; Beginning 1 · Unit 3: Numbers, age and phone ; Beginning 1 · Unit 4: Are you a student? ; Beginning 1 · Unit 5: Jobs ; Beginning 1 · Unit 6: My family ; Beginning 1 · Unit 7: What's this? ; Beginning 1 · Unit 8: My home ; Beginning 1 · Unit 9: Time and days ; Beginning 1 · Unit 10: My day.

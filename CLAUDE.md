@@ -39,7 +39,8 @@ Variables d'environnement :
 - Banques d'exercices : `agent/tools/exercices_cp.yaml`, `exercices_transition.yaml`, `exercices_primaire.yaml`, `exercices_1ac.yaml`, `exercices_college.yaml`
   (lettres : 15 à 17 par leçon, générés par `python3 -m scripts.generer_exercices_lettres` ; transition : 12 ; primaire, 1AC et collège : 13).
   Réponses vocalisées ; un élève ne reçoit que les exercices de son palier et des paliers précédents.
-- Anglais : `agent/tools/exercices_anglais_*.yaml` (« matiere: anglais », 13 exercices par unit, 8 rubriques),
+- Anglais : `agent/tools/exercices_anglais_*.yaml` (« matiere: anglais », 24 exercices par unit, 8 rubriques),
+  test de placement `agent/tools/placement_anglais.yaml` (Beginning 1 à Advanced 6),
   cours `docs/cours/anglais_*.md` (explications en arabe vocalisé jusqu'à Beginning 6, exemples en anglais).
   Palier de l'élève dans `eleves.palier_anglais` ; `parcours.*(…, matiere="anglais")`.
 - Séances sans IA (P1 et P2) : `agent/seance_locale.py` ; l'IA ne répond qu'aux questions (réponses gardées

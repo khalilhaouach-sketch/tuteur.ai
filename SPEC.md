@@ -311,14 +311,22 @@ Deuxième matière, demandée par le parent (programme détaillé et sources : `
   puis Adults Beginning 1-6, Intermediate 1-6, Advanced 1-6 (30 paliers). Contenu de chaque niveau : Core
   Inventory for General English (British Council / EAQUALS), niveaux du CECR. Anglais américain (voix en-US).
 - **Ordre de réalisation** (choix du parent) : Adults d'abord, à partir de Beginning 1. Fait : Beginning 1
-  (6 units). Kids et Juniors seront insérés avant Beginning (identifiants fixes : les élèves ne bougent pas).
-- **Leçon (unit)** : cours en étapes (`docs/cours/anglais_*.md`) puis 13 exercices
-  (`agent/tools/exercices_anglais_*.yaml`) couvrant les 8 rubriques dans l'ordre : Vocabulary, Grammar,
-  Functions, Pronunciation, Listening, Reading, Writing, Speaking. On passe à l'unit suivante quand tous ses
+  (10 units, refait plus complet à la demande du parent : le volume d'un niveau du Centre américain, environ 30 h). Kids et Juniors seront insérés avant Beginning (identifiants fixes : les élèves ne bougent pas).
+- **Leçon (unit)** : cours en étapes (`docs/cours/anglais_*.md`) puis 24 exercices
+  (`agent/tools/exercices_anglais_*.yaml`) couvrant les 8 rubriques dans l'ordre : Vocabulary (3), Grammar (5),
+  Functions (3), Pronunciation (2), Listening (3, dont une dictée), Reading (3, sur un texte), Writing (3) et
+  Speaking (2). Au moins un tiers des réponses sont à écrire ou à dire (pas de choix proposés) ; les choix sont
+  mélangés. On passe à l'unit suivante quand tous ses
   exercices ont été réussis une fois.
+- **Test de placement** (`agent/tools/placement_anglais.yaml`, `agent/evaluation.py`) : 9 parties de
+  6 questions (grammaire, vocabulaire, lecture, écoute), de Beginning 1 à Advanced 6. On monte tant que l'élève
+  réussit une partie (5 sur 6) ; le niveau est estimé dans la première partie manquée (second niveau de la partie
+  avec 4 sur 6). Le palier proposé est ce niveau s'il est écrit, sinon le plus haut niveau écrit qui le précède ;
+  le parent voit le niveau estimé et confirme. Toujours proposé sur la page de l'élève en anglais.
 - **Langue des explications** : arabe vocalisé jusqu'à Beginning 6, puis anglais (`explications` du palier).
 - **Correction** : sans majuscules ni ponctuation, contractions acceptées (I'm = I am, sauf réponses courtes),
-  nombres en chiffres ou en lettres ; au micro, petites erreurs de reconnaissance admises (`tolerance`).
+  nombres en chiffres ou en lettres, numéros de téléphone avec ou sans espaces ; majuscules exigées quand elles
+  sont la question (`sensible_casse`) ; dictées : une petite faute admise (`tolerance`) ; au micro, petites erreurs de reconnaissance admises (`tolerance`).
 - **Écoute** : `[[🎧 texte]]` dans un énoncé n'est pas affiché ; un bouton « 🎧 Listen » le fait lire.
 - **Speaking** : bouton « 🎤 Parler » (reconnaissance vocale du navigateur, en-US ; Chrome, HTTPS). Le son est
   traité par le service de reconnaissance du navigateur (Google pour Chrome), rien n'est gardé par le tuteur ;

@@ -1,0 +1,447 @@
+# Test de placement d'anglais (Centre américain) : de Beginning 1 à Advanced 6 (CECR A1 à C1).
+# 9 parties de 6 questions, chacune pour deux niveaux. Corrigé automatiquement (agent/evaluation.py).
+# 📐 grammaire, 📖 vocabulaire ou lecture, 🎧 écoute ([[🎧 texte]] est lu par la voix anglaise sans être affiché).
+# Pas d'exercices de séance : ces questions ne servent qu'au placement.
+
+parties:
+- niveaux:
+  - adults-beginning-1
+  - adults-beginning-2
+  titre: Beginning 1–2
+  questions:
+  - id: pl-1-1
+    enonce: 📐 ___ name is Karim. (Me / My / I)
+    reponses:
+    - My
+    erreurs:
+      I: mauvais choix
+      Me: mauvais choix
+  - id: pl-1-2
+    enonce: 📐 They ___ from Egypt. (are / is / am)
+    reponses:
+    - are
+    erreurs:
+      is: mauvais choix
+      am: mauvais choix
+  - id: pl-1-3
+    enonce: 📐 There ___ two books on the table. (are / be / is)
+    reponses:
+    - are
+    erreurs:
+      is: mauvais choix
+      be: mauvais choix
+  - id: pl-1-4
+    enonce: 📐 «Is she a doctor?» — «No, she ___.» (not / doesn't / isn't)
+    reponses:
+    - isn't
+    erreurs:
+      not: mauvais choix
+      doesn't: mauvais choix
+  - id: pl-1-5
+    enonce: 🎧 [[🎧 Hi, I'm Nadia. This is my brother. His name is Sami. He's a nurse.]] What's Sami's job? (a doctor / a teacher / a nurse)
+    reponses:
+    - a nurse
+    erreurs:
+      a doctor: mauvais choix
+      a teacher: mauvais choix
+  - id: pl-1-6
+    enonce: 📖 «Hello, I'm Leo. I'm twelve. My sister Mia is fifteen. We're from Canada.» How old is Mia? (fifteen / twelve / fifty)
+    reponses:
+    - fifteen
+    erreurs:
+      twelve: mauvais choix
+      fifty: mauvais choix
+- niveaux:
+  - adults-beginning-3
+  - adults-beginning-4
+  titre: Beginning 3–4
+  questions:
+  - id: pl-2-1
+    enonce: 📐 She ___ in a bank. (working / works / work)
+    reponses:
+    - works
+    erreurs:
+      work: mauvais choix
+      working: mauvais choix
+  - id: pl-2-2
+    enonce: 📐 «___ you like coffee?» — «Yes, I do.» (Does / Do / Are)
+    reponses:
+    - Do
+    erreurs:
+      Are: mauvais choix
+      Does: mauvais choix
+  - id: pl-2-3
+    enonce: 📐 My father ___ speak English very well. (can / can to / cans)
+    reponses:
+    - can
+    erreurs:
+      cans: mauvais choix
+      can to: mauvais choix
+  - id: pl-2-4
+    enonce: 📐 We ___ to school on Sundays. (doesn't go / not go / don't go)
+    reponses:
+    - don't go
+    erreurs:
+      doesn't go: mauvais choix
+      not go: mauvais choix
+  - id: pl-2-5
+    enonce: 🎧 [[🎧 I get up at seven o'clock, and I have breakfast at half past seven. Then I take the bus to work.]] When does he have breakfast?
+      (at 6:30 / at 7:00 / at 7:30)
+    reponses:
+    - at 7:30
+    erreurs:
+      at 7:00: mauvais choix
+      at 6:30: mauvais choix
+  - id: pl-2-6
+    enonce: 📖 «Sam lives in a small flat in the city centre. He doesn't have a car, so he goes to work by bus.» How does Sam go to work? (on foot
+      / by car / by bus)
+    reponses:
+    - by bus
+    erreurs:
+      by car: mauvais choix
+      on foot: mauvais choix
+- niveaux:
+  - adults-beginning-5
+  - adults-beginning-6
+  titre: Beginning 5–6
+  questions:
+  - id: pl-3-1
+    enonce: 📐 Yesterday we ___ to the beach. (goed / went / go)
+    reponses:
+    - went
+    erreurs:
+      go: mauvais choix
+      goed: mauvais choix
+  - id: pl-3-2
+    enonce: 📐 My brother is ___ than me. (taller / more tall / tallest)
+    reponses:
+    - taller
+    erreurs:
+      more tall: mauvais choix
+      tallest: mauvais choix
+  - id: pl-3-3
+    enonce: 📐 How ___ milk do you want? (much / lot / many)
+    reponses:
+    - much
+    erreurs:
+      many: mauvais choix
+      lot: mauvais choix
+  - id: pl-3-4
+    enonce: 📐 «___ you at home last night?» — «No, I wasn't.» (Did / Was / Were)
+    reponses:
+    - Were
+    erreurs:
+      Did: mauvais choix
+      Was: mauvais choix
+  - id: pl-3-5
+    enonce: 🎧 [[🎧 I'm sorry, I can't come to your party on Saturday. I'm visiting my grandmother in Fez.]] Why can't she come? (She's visiting
+      her grandmother. / She's ill. / She's working on Saturday.)
+    reponses:
+    - She's visiting her grandmother.
+    erreurs:
+      She's ill.: mauvais choix
+      She's working on Saturday.: mauvais choix
+  - id: pl-3-6
+    enonce: 📖 «Last summer, Omar travelled to Spain with his friends. They stayed in a small hotel near the sea and swam every day. The weather
+      was hot, but it rained on the last day.» What was the weather like on the last day? (It was rainy. / It was hot. / It was snowy.)
+    reponses:
+    - It was rainy.
+    erreurs:
+      It was hot.: mauvais choix
+      It was snowy.: mauvais choix
+- niveaux:
+  - adults-intermediate-1
+  - adults-intermediate-2
+  titre: Intermediate 1–2
+  questions:
+  - id: pl-4-1
+    enonce: 📐 I've never ___ sushi. (eat / ate / eaten)
+    reponses:
+    - eaten
+    erreurs:
+      ate: mauvais choix
+      eat: mauvais choix
+  - id: pl-4-2
+    enonce: 📐 This is the ___ film I've ever seen. (better / best / most good)
+    reponses:
+    - best
+    erreurs:
+      better: mauvais choix
+      most good: mauvais choix
+  - id: pl-4-3
+    enonce: 📐 Look at those black clouds! It ___ rain. (is going to / is / has)
+    reponses:
+    - is going to
+    erreurs:
+      is: mauvais choix
+      has: mauvais choix
+  - id: pl-4-4
+    enonce: 📐 When I arrived, they ___ dinner. (are having / have had / were having)
+    reponses:
+    - were having
+    erreurs:
+      are having: mauvais choix
+      have had: mauvais choix
+  - id: pl-4-5
+    enonce: 🎧 [[🎧 Excuse me, could you tell me how to get to the station? — Sure. Go straight on, take the second left, and it's opposite the
+      bank.]] Where is the station? (opposite the bank / next to the bank / on the first left)
+    reponses:
+    - opposite the bank
+    erreurs:
+      next to the bank: mauvais choix
+      on the first left: mauvais choix
+  - id: pl-4-6
+    enonce: 📖 «Dear Tom, thanks for your email. I'm afraid I won't be able to meet you on Friday because I have to finish a report. Could we meet
+      on Sunday instead? Best wishes, Anna» What does Anna want to do? (meet on Friday / cancel the meeting / change the day of the meeting)
+    reponses:
+    - change the day of the meeting
+    erreurs:
+      cancel the meeting: mauvais choix
+      meet on Friday: mauvais choix
+- niveaux:
+  - adults-intermediate-3
+  - adults-intermediate-4
+  titre: Intermediate 3–4
+  questions:
+  - id: pl-5-1
+    enonce: 📐 She ___ here since 2019. (lives / is living / has lived)
+    reponses:
+    - has lived
+    erreurs:
+      lives: mauvais choix
+      is living: mauvais choix
+  - id: pl-5-2
+    enonce: 📐 If it rains tomorrow, we ___ at home. (will stay / stayed / would stay)
+    reponses:
+    - will stay
+    erreurs:
+      would stay: mauvais choix
+      stayed: mauvais choix
+  - id: pl-5-3
+    enonce: 📐 This bridge ___ in 1890. (was built / built / has built)
+    reponses:
+    - was built
+    erreurs:
+      built: mauvais choix
+      has built: mauvais choix
+  - id: pl-5-4
+    enonce: 📐 You ___ wear a seatbelt in a car. It's the law. (must / might / don't have to)
+    reponses:
+    - must
+    erreurs:
+      might: mauvais choix
+      don't have to: mauvais choix
+  - id: pl-5-5
+    enonce: 🎧 [[🎧 I used to play football every weekend, but since I hurt my knee last year, I mostly go swimming instead.]] What does he usually
+      do now? (He goes swimming. / He plays football. / He stays at home.)
+    reponses:
+    - He goes swimming.
+    erreurs:
+      He plays football.: mauvais choix
+      He stays at home.: mauvais choix
+  - id: pl-5-6
+    enonce: 📖 «The new library opens next Monday. Members will be able to borrow up to ten books at a time, and the reading room will stay open
+      until 10 p.m. on weekdays.» Which sentence is true? (The reading room closes at 10 a.m. / The library is already open. / Members can borrow
+      ten books at once.)
+    reponses:
+    - Members can borrow ten books at once.
+    erreurs:
+      The library is already open.: mauvais choix
+      The reading room closes at 10 a.m.: mauvais choix
+- niveaux:
+  - adults-intermediate-5
+  - adults-intermediate-6
+  titre: Intermediate 5–6
+  questions:
+  - id: pl-6-1
+    enonce: 📐 If I ___ more free time, I would learn Japanese. (had / have / would have)
+    reponses:
+    - had
+    erreurs:
+      have: mauvais choix
+      would have: mauvais choix
+  - id: pl-6-2
+    enonce: 📐 She told me that she ___ tired. (is being / were / was)
+    reponses:
+    - was
+    erreurs:
+      is being: mauvais choix
+      were: mauvais choix
+  - id: pl-6-3
+    enonce: 📐 The man ___ car was stolen called the police. (whose / who / which)
+    reponses:
+    - whose
+    erreurs:
+      who: mauvais choix
+      which: mauvais choix
+  - id: pl-6-4
+    enonce: 📐 I'm really looking forward to ___ you. (see / seeing / have seen)
+    reponses:
+    - seeing
+    erreurs:
+      see: mauvais choix
+      have seen: mauvais choix
+  - id: pl-6-5
+    enonce: 🎧 [[🎧 I was supposed to fly to Paris this morning, but the flight was cancelled because of the fog, so I'm leaving tomorrow instead.]]
+      Why is she still here? (Her flight was cancelled. / She missed her flight. / She didn't want to go.)
+    reponses:
+    - Her flight was cancelled.
+    erreurs:
+      She missed her flight.: mauvais choix
+      She didn't want to go.: mauvais choix
+  - id: pl-6-6
+    enonce: 📖 «Although entry to the museum is free, visitors are encouraged to make a small donation, which helps to cover the cost of new exhibitions.»
+      What is the donation used for? (the visitors' transport / entry tickets / new exhibitions)
+    reponses:
+    - new exhibitions
+    erreurs:
+      entry tickets: mauvais choix
+      the visitors' transport: mauvais choix
+- niveaux:
+  - adults-advanced-1
+  - adults-advanced-2
+  titre: Advanced 1–2
+  questions:
+  - id: pl-7-1
+    enonce: 📐 If we had left earlier, we ___ the train. (would have caught / would catch / had caught)
+    reponses:
+    - would have caught
+    erreurs:
+      would catch: mauvais choix
+      had caught: mauvais choix
+  - id: pl-7-2
+    enonce: 📐 By the time we arrived, the film ___. (had already started / already starts / has already started)
+    reponses:
+    - had already started
+    erreurs:
+      already starts: mauvais choix
+      has already started: mauvais choix
+  - id: pl-7-3
+    enonce: 📐 I wish I ___ so much at dinner last night. (hadn't eaten / haven't eaten / didn't eat)
+    reponses:
+    - hadn't eaten
+    erreurs:
+      didn't eat: mauvais choix
+      haven't eaten: mauvais choix
+  - id: pl-7-4
+    enonce: 📐 She's used to ___ up early. (getting / got / get)
+    reponses:
+    - getting
+    erreurs:
+      get: mauvais choix
+      got: mauvais choix
+  - id: pl-7-5
+    enonce: 🎧 [[🎧 To be honest, the hotel was fine, but considering how much we paid, I'd expected quite a lot more.]] How does the speaker feel
+      about the hotel? (furious / delighted / a bit disappointed)
+    reponses:
+    - a bit disappointed
+    erreurs:
+      delighted: mauvais choix
+      furious: mauvais choix
+  - id: pl-7-6
+    enonce: 📖 «Remote working has given many employees more flexibility, yet some report feeling isolated and find it harder to separate their
+      professional and private lives.» What is one disadvantage mentioned? (Employees have less flexibility. / Some people feel lonely. / People
+      earn less money.)
+    reponses:
+    - Some people feel lonely.
+    erreurs:
+      People earn less money.: mauvais choix
+      Employees have less flexibility.: mauvais choix
+- niveaux:
+  - adults-advanced-3
+  - adults-advanced-4
+  titre: Advanced 3–4
+  questions:
+  - id: pl-8-1
+    enonce: 📐 Hardly ___ the door when the phone rang. (had I closed / did I closed / I had closed)
+    reponses:
+    - had I closed
+    erreurs:
+      I had closed: mauvais choix
+      did I closed: mauvais choix
+  - id: pl-8-2
+    enonce: 📐 If she had accepted the job, she ___ in London now. (would be living / would have lived / will live)
+    reponses:
+    - would be living
+    erreurs:
+      would have lived: mauvais choix
+      will live: mauvais choix
+  - id: pl-8-3
+    enonce: '📖 He''s very reliable: you can always ___ him. (count on / count off / count up)'
+    reponses:
+    - count on
+    erreurs:
+      count up: mauvais choix
+      count off: mauvais choix
+  - id: pl-8-4
+    enonce: 📐 It's high time we ___ a decision. (will make / make / made)
+    reponses:
+    - made
+    erreurs:
+      make: mauvais choix
+      will make: mauvais choix
+  - id: pl-8-5
+    enonce: 🎧 [[🎧 I'm not saying the plan won't work; I'm just saying we should have a backup in case it doesn't.]] What does the speaker suggest?
+      (preparing an alternative / abandoning the plan / starting immediately)
+    reponses:
+    - preparing an alternative
+    erreurs:
+      abandoning the plan: mauvais choix
+      starting immediately: mauvais choix
+  - id: pl-8-6
+    enonce: 📖 «The proposal was met with considerable scepticism, not least because its supporters had failed to address the long-term costs.»
+      Why were people sceptical? (The supporters were unknown. / The proposal was too cheap. / The long-term costs were not explained.)
+    reponses:
+    - The long-term costs were not explained.
+    erreurs:
+      The supporters were unknown.: mauvais choix
+      The proposal was too cheap.: mauvais choix
+- niveaux:
+  - adults-advanced-5
+  - adults-advanced-6
+  titre: Advanced 5–6
+  questions:
+  - id: pl-9-1
+    enonce: 📐 Not until the report was published ___ the full extent of the problem. (we did realise / we realised / did we realise)
+    reponses:
+    - did we realise
+    erreurs:
+      we realised: mauvais choix
+      we did realise: mauvais choix
+  - id: pl-9-2
+    enonce: 📖 The new policy is likely to ___ widespread criticism. (draw / take / pull)
+    reponses:
+    - draw
+    erreurs:
+      pull: mauvais choix
+      take: mauvais choix
+  - id: pl-9-3
+    enonce: 📐 Had I known about the delay, I ___ a later flight. (would have booked / had booked / would book)
+    reponses:
+    - would have booked
+    erreurs:
+      would book: mauvais choix
+      had booked: mauvais choix
+  - id: pl-9-4
+    enonce: 📖 Her argument was so ___ that nobody could find a flaw in it. (compelling / compulsive / compelled)
+    reponses:
+    - compelling
+    erreurs:
+      compelled: mauvais choix
+      compulsive: mauvais choix
+  - id: pl-9-5
+    enonce: 🎧 [[🎧 While the findings are certainly intriguing, I'd be wary of drawing any firm conclusions from such a small sample.]] What is
+      the speaker's attitude? (indifferent / cautious / enthusiastic)
+    reponses:
+    - cautious
+    erreurs:
+      enthusiastic: mauvais choix
+      indifferent: mauvais choix
+  - id: pl-9-6
+    enonce: 📖 «Far from being a passing trend, the shift towards plant-based diets appears to reflect a deeper change in consumers' values.» According
+      to the writer, the shift is… (a temporary fashion / a result of lower prices / a lasting change)
+    reponses:
+    - a lasting change
+    erreurs:
+      a temporary fashion: mauvais choix
+      a result of lower prices: mauvais choix

@@ -350,8 +350,9 @@ def test_banque_1ac_complete():
     assert sorted(n for p in parcours.PALIERS for n in p["notions"]) == sorted(arabe)
     for notion, d in NOTIONS.items():
         assert {e["difficulte"] for e in d["exercices"]} == {1, 2, 3}, notion
-        # Lettres et transition : plus de 10 exercices par leçon ; primaire, 1AC et collège : 13.
-        assert len(d["exercices"]) > 10 if d["niveau"] == "P1" else len(d["exercices"]) == 13, notion
+        # Lettres et transition : plus de 10 exercices par leçon ; primaire, 1AC et collège : 13 ; anglais : 24.
+        attendu = 24 if d["matiere"] == "anglais" else 13
+        assert len(d["exercices"]) > 10 if d["niveau"] == "P1" else len(d["exercices"]) == attendu, notion
 
 
 def test_chaque_exercice_se_corrige_comme_prevu(client, appareil_eleve, eleve_connecte, faux_tuteur):

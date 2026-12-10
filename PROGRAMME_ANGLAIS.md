@@ -4,7 +4,7 @@ Version 2 du 8 décembre 2026, validée par le parent avec ces choix :
 - **une seule ligne** : Kids → Juniors → Adults (30 paliers) ;
 - **explications en arabe vocalisé jusqu'à Beginning 6**, puis en anglais ;
 - **micro activé** pour le Speaking ;
-- **ordre de réalisation : Adults d'abord, à partir de Beginning 1**. Beginning 1 est fait (6 units, 78 exercices) ;
+- **ordre de réalisation : Adults d'abord, à partir de Beginning 1**. Beginning 1 est fait (refait : 10 units, 240 exercices, plus un test de placement de Beginning 1 à Advanced 6) ;
   Beginning 2 à 6 suivent, puis Intermediate, Advanced, et enfin Kids et Juniors (insérés avant Beginning).
 
 ## 1. La structure reprise : American Language Center (ALC) Maroc
